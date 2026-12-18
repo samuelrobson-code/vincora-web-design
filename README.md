@@ -1,3 +1,63 @@
 # VINCORA website
 
-The website for VINCORA, a web design agency. Plain HTML, CSS and JavaScript.
+Plain HTML, CSS and JavaScript. No build step, no libraries, no cookies.
+Upload the whole folder to any static host (Netlify, Cloudflare Pages, Vercel, or your own hosting).
+
+## Folder structure
+
+    index.html        Home
+    work.html         Portfolio and case studies
+    services.html     What's included
+    process.html      The 4 steps in detail
+    pricing.html      How pricing works, package slots, quote form
+    about.html        Joe and Sam, why we work this way
+    contact.html      Booking slot, enquiry form, email and phone
+    privacy.html      Privacy notice (starting point, needs review)
+    404.html          Page not found
+    favicon.ico
+    css/styles.css    All styles (palette, type and spacing as CSS variables at the top)
+    js/main.js        Menu, sticky header, process line, FAQ, form validation
+    assets/fonts/     Sora and Manrope, self-hosted
+    assets/img/       favicon.svg, favicon-32.png, apple-touch-icon.png, og-image.png
+
+## Before launch: replace every placeholder
+
+Every placeholder is shown on the page in a dashed purple box, so you can spot them.
+Search the HTML files for `class="ph"` to find them all.
+
+1. **Logo.** The symbol in the header, footer and favicon is a redraw from the logo overview image,
+   because the SVG files weren't shared. Replace it with the official `Vincora-horizontal.svg` (on graphite)
+   and the official favicon files from the "1 On graphite" folder.
+2. `[NUMBER]` - maximum pages covered by the 48-hour promise (home, process, FAQ).
+3. `[X]` - revision rounds included (home, process, pricing).
+4. `[REVIEW RATING OR CLIENT LOGOS HERE]` - trust strip on the homepage.
+5. `[PORTFOLIO PROJECT 1-3]`, `[INDUSTRY]`, `[ONE-LINE RESULT]` and the "Screenshot here" frames (home and work).
+   Put a screenshot in each `.browser__screen` as an `<img>` with `loading="lazy"`, `width`, `height` and alt text.
+6. Case study fields on work.html: client, problem, what we built, live link, result.
+7. `[CLIENT TESTIMONIAL HERE]`, `[CLIENT NAME]`, `[BUSINESS]` (home).
+8. Pricing page: package names, prices and "who it's for", and the packages heading.
+9. `[PHOTO OF JOE]`, `[PHOTO OF SAM]` (home and about). Replace the initials with `<img>` (4:5 ratio).
+10. About page: founder story and one line each on Joe and Sam.
+11. FAQ: how changes after launch work, and who owns the domain/hosting if a client leaves.
+12. `[EMAIL ADDRESS]`, `[PHONE NUMBER]` (footer, contact, privacy). Make them `mailto:` and `tel:` links.
+13. `[REGISTERED COMPANY NAME AND NUMBER]` (footer, privacy).
+14. `[CAL.COM OR CALENDLY BOOKING EMBED HERE]` (contact.html, inside `#book`).
+15. Privacy page: retention period, and update the cookies line if you add analytics, chat or a booking embed.
+16. `https://YOUR-DOMAIN.co.uk` in every page's canonical, Open Graph and schema tags.
+17. **Connect the forms.** Both forms (contact and pricing) currently validate and show a success message
+    but send nothing. Set the form's `action` to a form service endpoint (e.g. Formspree) and the
+    script will post to it. On Netlify you can use Netlify Forms instead.
+
+## Assumptions made (check these)
+
+- Market is UK-wide (en-GB, "United Kingdom" in schema). No local-business schema, as there's no local market.
+- The 48 hours runs from receiving the client's content, not from booking, and covers small sites only.
+- "We reply within one working day" is used on the forms and contact page. Change it if you can't promise that.
+- The discovery call is 30 minutes.
+- Services listed: custom design, build, mobile-first, SEO basics, hosting and domains, launch and support.
+  Remove anything you don't offer; nothing about e-commerce or copywriting is promised.
+- Budget ranges on the forms (Under £1,000 up to £5,000+) are guesses. Adjust to match your pricing.
+- "You own the website and its content" is stated in the FAQ.
+- No analytics, live chat or cookie banner, because the site sets no cookies. Add a banner if you add tracking.
+- Headings use Sora, body uses Manrope. Both self-hosted, so no Google Fonts requests.
+- Accessibility: white text on Vincora Purple fails contrast (3.66:1), so buttons use dark text on purple.
