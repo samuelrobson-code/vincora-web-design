@@ -182,7 +182,7 @@
     });
   });
 
-  /* Business quiz: 2 taps, then the best page for you.
+  /* Business quiz: 3 taps, then the best page for you.
      Lives in the homepage hero ([data-quiz]) and in a dialog opened by "Help me choose" ([data-quiz-open]).
      Nothing opens on its own. Edit the questions, wording and pages here. */
   var QUIZ = {
@@ -195,6 +195,16 @@
           { value: "nosite", label: "Running a business with no website" },
           { value: "redo", label: "Replacing an old website" },
           { value: "other", label: "Something else" }
+        ]
+      },
+      {
+        key: "size",
+        text: "Roughly what does your business turn over a month?",
+        options: [
+          { value: "small", label: "Up to \u00a310k" },
+          { value: "medium", label: "\u00a310k to \u00a350k" },
+          { value: "large", label: "Over \u00a350k" },
+          { value: "unsure", label: "Not sure or rather not say" }
         ]
       },
       {
@@ -219,6 +229,12 @@
       "price": { href: "pricing.html", title: "How pricing works", text: "One fixed price, agreed in writing before we start, and a short form to request yours.", cta: "See pricing" },
       "work": { href: "work.html", title: "Our work", text: "Websites we've built, with the story behind each one.", cta: "See our work" },
       "included": { href: "services.html", title: "What's included", text: "Design, build, mobile, SEO basics, hosting and support, all in one fixed price.", cta: "See what's included" }
+    },
+    /* When the visitor wants to know the cost, send them to the pricing page for their size */
+    sizePricing: {
+      "small": { href: "pricing-small-business.html", title: "Pricing for small businesses", text: "Packages and offers for businesses turning over up to \u00a310k a month, each at one fixed price agreed before we start.", cta: "See small business pricing" },
+      "medium": { href: "pricing-medium-business.html", title: "Pricing for growing businesses", text: "Packages and offers for businesses turning over \u00a310k to \u00a350k a month, each at one fixed price agreed before we start.", cta: "See medium business pricing" },
+      "large": { href: "pricing-larger-business.html", title: "Pricing for larger businesses", text: "Packages and offers for established businesses, with a fixed price and a fixed date agreed on the call.", cta: "See larger business pricing" }
     }
   };
 
@@ -288,6 +304,7 @@
 
     function renderResult() {
       var r = QUIZ.results[answers.need];
+      if (answers.need === "price" && QUIZ.sizePricing[answers.size]) r = QUIZ.sizePricing[answers.size];
       var wrap = el("div", "quiz__step quiz__result");
       wrap.appendChild(el("p", "quiz__count", "Your best fit"));
       var heading = el("p", "quiz__q", r.title);
@@ -349,7 +366,7 @@
       '<button class="quiz-dialog__close" type="button" aria-label="Close">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' +
       "</button></div>" +
-      '<p class="quiz-dialog__lead">Two quick questions. Skip any time.</p>' +
+      '<p class="quiz-dialog__lead">Three quick questions. Skip any time.</p>' +
       '<div class="quiz-dialog__quiz"></div></div>';
     document.body.appendChild(dialog);
     var dialogQuiz = buildQuiz(dialog.querySelector(".quiz-dialog__quiz"));
