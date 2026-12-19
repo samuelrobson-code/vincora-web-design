@@ -19,9 +19,21 @@ Upload the whole folder to any static host (Netlify, Cloudflare Pages, Vercel, o
     404.html          Page not found
     favicon.ico
     css/styles.css    All styles (palette, type and spacing as CSS variables at the top)
-    js/main.js        Menu, sticky header, process line, FAQ, form validation, business quiz
+    js/main.js        Menu, sticky header, process line, FAQ, form validation, business quiz, constellation background
     assets/fonts/     Sora and Manrope, self-hosted
     assets/img/       favicon.svg, favicon-32.png, apple-touch-icon.png, og-image.png
+
+## Constellation background ("Quiet Constellations")
+
+The network of purple nodes behind the homepage hero, each page header and the final call to action is drawn
+by a small script in `js/main.js` (no libraries). Each `<canvas class="constellation">` has:
+
+- `data-constellation`: where the nodes gather. `hero` (right of the headline), `page` (right of page titles) or `edges` (either side of centred text).
+- `data-seed`: a number. The same seed always draws the same picture; change it to get a different one.
+- `data-grow` (homepage only): the network grows once from its largest node, for about a second, then stops.
+
+It never loops. With reduced motion turned on, or in a background tab, it draws the finished picture straight away.
+The idea behind it is written up in `constellation-philosophy.md` in the project files.
 
 ## Business quiz ("Not sure where to start?")
 
