@@ -230,11 +230,11 @@
       "work": { href: "work.html", title: "Our work", text: "Websites we've built, with the story behind each one.", cta: "See our work" },
       "included": { href: "services.html", title: "What's included", text: "Design, build, mobile, SEO basics, hosting and support, all in one fixed price.", cta: "See what's included" }
     },
-    /* When the visitor wants to know the cost, send them to the pricing page for their size */
+    /* When the visitor wants to know the cost, send them to the pricing page for their stage */
     sizePricing: {
-      "small": { href: "pricing-small-business.html", title: "Pricing for small businesses", text: "Packages and offers for businesses turning over up to \u00a310k a month, each at one fixed price agreed before we start.", cta: "See small business pricing" },
-      "medium": { href: "pricing-medium-business.html", title: "Pricing for growing businesses", text: "Packages and offers for businesses turning over \u00a310k to \u00a350k a month, each at one fixed price agreed before we start.", cta: "See medium business pricing" },
-      "large": { href: "pricing-larger-business.html", title: "Pricing for larger businesses", text: "Packages and offers for established businesses, with a fixed price and a fixed date agreed on the call.", cta: "See larger business pricing" }
+      "small": { href: "pricing-starting-out.html", title: "Pricing for businesses starting out", text: "Packages and offers for businesses turning over up to \u00a310k a month, each at one fixed price agreed before we start.", cta: "See pricing for starting out" },
+      "medium": { href: "pricing-growing.html", title: "Pricing for growing businesses", text: "Packages and offers for businesses turning over \u00a310k to \u00a350k a month, each at one fixed price agreed before we start.", cta: "See pricing for growing businesses" },
+      "large": { href: "pricing-established.html", title: "Pricing for established businesses", text: "Packages and offers for established businesses, with a fixed price and a fixed date agreed on the call.", cta: "See pricing for established businesses" }
     }
   };
 
