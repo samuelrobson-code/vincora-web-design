@@ -892,6 +892,8 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 }
 .package h3 { font-size: var(--step-1); }
 .package__price { font-family: var(--font-display); font-weight: 600; font-size: var(--step-3); margin-top: var(--s-4); letter-spacing: -0.03em; line-height: 1.1; }
+.package__unit { display: block; margin-top: var(--s-1); font-size: var(--text-sm); line-height: 1.4; font-weight: 500; letter-spacing: 0; color: var(--ink-soft); }
+.package--featured .package__unit { color: var(--mist); }
 .package__for { margin-top: var(--s-2); color: var(--ink-soft); font-size: var(--text-sm); }
 .package--featured .package__for { color: var(--mist); }
 .package ul { list-style: none; padding: 0; margin-top: var(--s-5); display: grid; gap: var(--s-3); padding-top: var(--s-5); border-top: 1px solid var(--line-light); }
@@ -900,7 +902,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .package li svg { width: 16px; height: 16px; color: var(--purple-deep); margin-top: 0.2rem; }
 .package--featured li svg { color: var(--purple); }
 .package .btn { margin-top: auto; }
-.package ul + .btn { margin-top: var(--s-6); }
+.package ul { margin-bottom: var(--s-6); }
 .package--featured .btn--ghost { --btn-fg: var(--paper); --btn-line: var(--line-strong); }
 .package--featured .ph { background: rgba(142, 108, 255, 0.14); border-color: rgba(196, 181, 253, 0.55); }
 .package--featured :focus-visible { outline-color: var(--lavender); }
