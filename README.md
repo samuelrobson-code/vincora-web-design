@@ -9,10 +9,10 @@ Upload the whole folder to any static host (Netlify, Cloudflare Pages, Vercel, o
     work.html         Portfolio and case studies
     services.html     What's included
     process.html      The 4 steps in detail
-    pricing.html      How pricing works, package slots, quote form, links to the 3 size pages
-    pricing-small-business.html   Packages and offers for up to £10k a month turnover
-    pricing-medium-business.html  Packages and offers for £10k to £50k a month
-    pricing-larger-business.html  Packages and offers for £100k to £500k a month
+    pricing.html      How pricing works, package slots, quote form, links to the 3 stage pages
+    pricing-starting-out.html     "Starting out": packages and offers for up to £10k a month turnover
+    pricing-growing.html          "Growing": packages and offers for £10k to £50k a month
+    pricing-established.html      "Established": packages and offers for £100k to £500k a month
     about.html        Joe and Sam, why we work this way
     contact.html      Booking slot, enquiry form, email and phone
     privacy.html      Privacy notice (starting point, needs review)
@@ -26,7 +26,7 @@ Upload the whole folder to any static host (Netlify, Cloudflare Pages, Vercel, o
 ## Business quiz ("Not sure where to start?")
 
 Three quick questions that point a visitor to the best page. If they say they want to know the cost,
-it sends them to the pricing page for their size of business (over £50k a month goes to the larger business page). It sits in the homepage hero, and the
+it sends them to the pricing page for their stage of business (over £50k a month goes to the Established page). It sits in the homepage hero, and the
 "Help me choose" button in the header (in the menu on phones) opens the same quiz as a popup on every page.
 Nothing opens by itself. To change the questions, answers, wording or which page each answer goes to,
 edit the `QUIZ` object in `js/main.js`. The last answer picks the page; the first changes the opening line, and the turnover answer picks which pricing page.
@@ -47,7 +47,7 @@ Search the HTML files for `class="ph"` to find them all.
 6. Case study fields on work.html: client, problem, what we built, live link, result.
 7. `[CLIENT TESTIMONIAL HERE]`, `[CLIENT NAME]`, `[BUSINESS]` (home).
 8. Pricing page: package names, prices and "who it's for", and the packages heading.
-   The same on the three size pages, plus each page's offers (the "e.g." text is only a suggestion)
+   The same on the three stage pages, plus each page's offers (the "e.g." text is only a suggestion)
    and its budget options on the quote form, which are guesses.
 9. `[PHOTO OF JOE]`, `[PHOTO OF SAM]` (home and about). Replace the initials with `<img>` (4:5 ratio).
 10. About page: founder story and one line each on Joe and Sam.
