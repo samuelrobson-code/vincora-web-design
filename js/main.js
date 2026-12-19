@@ -397,6 +397,225 @@
     });
   }
 
+  /* Quiet Constellations: the generative background behind the hero, page headers and final call to action.
+     Seeded Poisson-disc nodes, joined by a minimum spanning tree, sized by how connected they are,
+     like the nodes in the Vincora mark. On the homepage it grows once from its largest hub, then rests.
+     No loops, no libraries. Reduced motion, a hidden tab or no canvas support get the still image. */
+  var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var COL = { link: "107,113,128", node: "142,108,255", lav: "196,181,253", dust: "164,168,179" };
+
+  function rng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function smooth(e0, e1, x) {
+    var t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
+    return t * t * (3 - 2 * t);
+  }
+  /* Where the constellation may gather, so it stays out from behind the words */
+  var DENSITY = {
+    hero: function (x, y, w, h) {
+      if (w < 961) return 0.85 * smooth(0.6, 1, x / w) * smooth(0.3, 0.04, y / h);
+      return Math.max(smooth(0.5, 0.7, x / w), 0.7 * smooth(0.88, 1, y / h) * smooth(0.5, 0.62, x / w));
+    },
+    page: function (x, y, w, h) {
+      if (w < 961) return 0.8 * smooth(0.6, 1, x / w) * smooth(0.4, 0.05, y / h);
+      return smooth(0.5, 0.82, x / w);
+    },
+    edges: function (x, y, w) {
+      var d = Math.abs(x / w - 0.5) * 2;
+      return smooth(w < 961 ? 0.7 : 0.5, 0.95, d);
+    }
+  };
+
+  /* Bridson's Poisson-disc sampling */
+  function poisson(w, h, r, rand) {
+    var cell = r / Math.SQRT2, gw = Math.ceil(w / cell), gh = Math.ceil(h / cell);
+    var grid = new Array(gw * gh), pts = [], active = [];
+    function add(p) { pts.push(p); active.push(p); grid[Math.floor(p[1] / cell) * gw + Math.floor(p[0] / cell)] = p; }
+    add([rand() * w, rand() * h]);
+    while (active.length) {
+      var i = Math.floor(rand() * active.length), base = active[i], found = false;
+      for (var k = 0; k < 24; k++) {
+        var ang = rand() * Math.PI * 2, rad = r * (1 + rand());
+        var x = base[0] + Math.cos(ang) * rad, y = base[1] + Math.sin(ang) * rad;
+        if (x < 0 || y < 0 || x >= w || y >= h) continue;
+        var gx = Math.floor(x / cell), gy = Math.floor(y / cell), ok = true;
+        for (var yy = Math.max(0, gy - 2); yy <= Math.min(gh - 1, gy + 2) && ok; yy++) {
+          for (var xx = Math.max(0, gx - 2); xx <= Math.min(gw - 1, gx + 2); xx++) {
+            var q = grid[yy * gw + xx];
+            if (q && (q[0] - x) * (q[0] - x) + (q[1] - y) * (q[1] - y) < r * r) { ok = false; break; }
+          }
+        }
+        if (ok) { add([x, y]); found = true; break; }
+      }
+      if (!found) active.splice(i, 1);
+    }
+    return pts;
+  }
+
+  function buildSky(w, h, seed, mode) {
+    var rand = rng(seed), dens = DENSITY[mode] || DENSITY.page;
+    var narrow = w < 961;
+    var nodes = poisson(w, h, narrow ? 46 : 62, rand).filter(function (p) {
+      p[2] = dens(p[0], p[1], w, h);
+      return p[2] > 0.04 && rand() < p[2];
+    });
+    var dust = poisson(w, h, narrow ? 30 : 34, rand).filter(function (p) {
+      p[2] = dens(p[0], p[1], w, h);
+      return rand() < p[2] * 0.55;
+    });
+    var n = nodes.length, edges = [], deg = new Array(n).fill(0);
+    if (n > 1) {
+      /* Prim's minimum spanning tree: the shortest set of lines that joins every node */
+      var inTree = new Array(n).fill(false), best = new Array(n).fill(Infinity), from = new Array(n).fill(-1);
+      best[0] = 0;
+      for (var it = 0; it < n; it++) {
+        var u = -1;
+        for (var j = 0; j < n; j++) if (!inTree[j] && (u < 0 || best[j] < best[u])) u = j;
+        inTree[u] = true;
+        if (from[u] >= 0) { edges.push([from[u], u]); deg[u]++; deg[from[u]]++; }
+        for (var v = 0; v < n; v++) {
+          if (inTree[v]) continue;
+          var dx = nodes[u][0] - nodes[v][0], dy = nodes[u][1] - nodes[v][1], d2 = dx * dx + dy * dy;
+          if (d2 < best[v]) { best[v] = d2; from[v] = u; }
+        }
+      }
+      /* Drop links that are much longer than the spacing, so separate clusters read as separate */
+      var maxLen = (narrow ? 46 : 62) * 2.6;
+      edges = edges.filter(function (e) {
+        var a = nodes[e[0]], b = nodes[e[1]], keep = Math.hypot(a[0] - b[0], a[1] - b[1]) < maxLen;
+        if (!keep) { deg[e[0]]--; deg[e[1]]--; }
+        return keep;
+      });
+      /* A few extra short links, so it reads as a network rather than a diagram */
+      for (var a = 0; a < n; a++) {
+        if (rand() > 0.14) continue;
+        var bestB = -1, bestD = Infinity;
+        for (var b = 0; b < n; b++) {
+          if (b === a) continue;
+          var linked = edges.some(function (e) { return (e[0] === a && e[1] === b) || (e[0] === b && e[1] === a); });
+          var dd = Math.hypot(nodes[a][0] - nodes[b][0], nodes[a][1] - nodes[b][1]);
+          if (!linked && dd < bestD) { bestD = dd; bestB = b; }
+        }
+        if (bestB >= 0 && bestD < maxLen * 0.8) { edges.push([a, bestB]); deg[a]++; deg[bestB]++; }
+      }
+    }
+    /* Size follows connections, as in the mark: the busiest node is the hub */
+    var hub = 0;
+    for (var m = 1; m < n; m++) if (deg[m] * nodes[m][2] > deg[hub] * nodes[hub][2]) hub = m;
+    var R = narrow ? [1.6, 1.6, 2.2, 3, 3.8] : [1.8, 1.8, 2.6, 3.4, 4.4];
+    var out = nodes.map(function (p, i) {
+      return { x: p[0], y: p[1], d: p[2], r: i === hub ? R[4] * 1.45 : R[Math.min(deg[i], 4)], lav: deg[i] <= 1 && rand() < 0.22, depth: -1 };
+    });
+    /* Breadth-first depth from the hub, which sets the growth order */
+    var adj = out.map(function () { return []; });
+    edges.forEach(function (e) { adj[e[0]].push(e[1]); adj[e[1]].push(e[0]); });
+    var maxDepth = 0, queue = n ? [hub] : [];
+    if (n) out[hub].depth = 0;
+    while (queue.length) {
+      var c = queue.shift();
+      adj[c].forEach(function (nb) {
+        if (out[nb].depth < 0) { out[nb].depth = out[c].depth + 1; maxDepth = Math.max(maxDepth, out[nb].depth); queue.push(nb); }
+      });
+    }
+    out.forEach(function (o) { if (o.depth < 0) o.depth = Math.round(rand() * maxDepth); });
+    return { nodes: out, edges: edges, dust: dust, maxDepth: maxDepth };
+  }
+
+  function drawSky(ctx, sky, t) {
+    /* t: growth time in steps (Infinity = finished) */
+    ctx.lineCap = "round";
+    var dustA = Math.min(1, t / 2);
+    sky.dust.forEach(function (p) {
+      ctx.fillStyle = "rgba(" + COL.dust + "," + (0.16 * p[2] * dustA).toFixed(3) + ")";
+      ctx.beginPath(); ctx.arc(p[0], p[1], 0.9, 0, 6.2832); ctx.fill();
+    });
+    ctx.lineWidth = 1.15;
+    sky.edges.forEach(function (e) {
+      var a = sky.nodes[e[0]], b = sky.nodes[e[1]];
+      if (a.depth > b.depth) { var s = a; a = b; b = s; }
+      var p = Math.min(1, Math.max(0, t - a.depth));
+      if (p <= 0) return;
+      ctx.strokeStyle = "rgba(" + COL.link + "," + (0.5 * Math.min(a.d, b.d) + 0.12).toFixed(3) + ")";
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(a.x + (b.x - a.x) * p, a.y + (b.y - a.y) * p);
+      ctx.stroke();
+    });
+    sky.nodes.forEach(function (o) {
+      var p = Math.min(1, Math.max(0, t - o.depth + 0.15) / 0.6);
+      if (p <= 0) return;
+      ctx.fillStyle = "rgba(" + (o.lav ? COL.lav : COL.node) + "," + ((0.3 + 0.7 * o.d) * p).toFixed(3) + ")";
+      ctx.beginPath(); ctx.arc(o.x, o.y, o.r * (0.6 + 0.4 * p), 0, 6.2832); ctx.fill();
+    });
+  }
+
+  function initConstellation(canvas) {
+    var ctx = canvas.getContext && canvas.getContext("2d");
+    if (!ctx) return;
+    var seed = parseInt(canvas.getAttribute("data-seed"), 10) || 48;
+    var mode = canvas.getAttribute("data-constellation") || "page";
+    var grow = canvas.hasAttribute("data-grow");
+    var sky = null, lastW = 0, lastH = 0, grown = !grow;
+
+    function size() {
+      var rect = canvas.getBoundingClientRect();
+      var w = Math.round(rect.width), h = Math.round(rect.height);
+      if (!w || !h || (w === lastW && h === lastH)) return false;
+      lastW = w; lastH = h;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sky = buildSky(w, h, seed, mode);
+      return true;
+    }
+    function still() { if (!sky) return; ctx.clearRect(0, 0, lastW, lastH); drawSky(ctx, sky, Infinity); }
+    function animate() {
+      grown = true;
+      if (!sky) return;
+      if (REDUCED.matches || document.hidden || !sky.nodes.length) { still(); return; }
+      /* One-off reveal, about 1.2s in total, then it stops for good */
+      var step = Math.min(160, 1200 / Math.max(1, sky.maxDepth + 1)), start = null;
+      function frame(now) {
+        if (start === null) start = now;
+        var t = (now - start) / step;
+        ctx.clearRect(0, 0, lastW, lastH);
+        drawSky(ctx, sky, t);
+        if (t < sky.maxDepth + 1.2) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+    size();
+    if (!grow) still();
+    else if ("IntersectionObserver" in window) {
+      var seen = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { seen.disconnect(); animate(); }
+      }, { threshold: 0.2 });
+      seen.observe(canvas);
+    } else animate();
+
+    if ("ResizeObserver" in window) {
+      var queued = false;
+      new ResizeObserver(function () {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function () {
+          queued = false;
+          if (size() && grown) still();
+          else if (sky && !grown && !grow) still();
+        });
+      }).observe(canvas);
+    }
+  }
+  document.querySelectorAll("canvas[data-constellation]").forEach(initConstellation);
+
   /* Footer year */
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
