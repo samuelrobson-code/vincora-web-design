@@ -16,9 +16,16 @@ Upload the whole folder to any static host (Netlify, Cloudflare Pages, Vercel, o
     404.html          Page not found
     favicon.ico
     css/styles.css    All styles (palette, type and spacing as CSS variables at the top)
-    js/main.js        Menu, sticky header, process line, FAQ, form validation
+    js/main.js        Menu, sticky header, process line, FAQ, form validation, business quiz
     assets/fonts/     Sora and Manrope, self-hosted
     assets/img/       favicon.svg, favicon-32.png, apple-touch-icon.png, og-image.png
+
+## Business quiz ("Not sure where to start?")
+
+Two quick questions that point a visitor to the best page. It sits in the homepage hero, and the
+"Help me choose" button in the header (in the menu on phones) opens the same quiz as a popup on every page.
+Nothing opens by itself. To change the questions, answers, wording or which page each answer goes to,
+edit the `QUIZ` object in `js/main.js`. The second answer picks the page; the first only changes the opening line.
 
 ## Before launch: replace every placeholder
 
@@ -28,7 +35,7 @@ Search the HTML files for `class="ph"` to find them all.
 1. **Logo.** The symbol in the header, footer and favicon is a redraw from the logo overview image,
    because the SVG files weren't shared. Replace it with the official `Vincora-horizontal.svg` (on graphite)
    and the official favicon files from the "1 On graphite" folder.
-2. `[NUMBER]` - maximum pages covered by the 48-hour promise (home, process, FAQ).
+2. `[NUMBER]` - maximum pages covered by the 48-hour promise (process, FAQ).
 3. `[X]` - revision rounds included (home, process, pricing).
 4. `[REVIEW RATING OR CLIENT LOGOS HERE]` - trust strip on the homepage.
 5. `[PORTFOLIO PROJECT 1-3]`, `[INDUSTRY]`, `[ONE-LINE RESULT]` and the "Screenshot here" frames (home and work).

@@ -46,8 +46,10 @@
         <li><a href="pricing.html">Pricing</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
+        <li class="nav-help"><button type="button" data-quiz-open hidden aria-haspopup="dialog">Help me choose</button></li>
       </ul>
     </nav>
+    <button class="btn btn--sm btn--ghost header-help" type="button" data-quiz-open hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1" fill="currentColor"/></svg><span class="header-help__text">Help me choose</span></button>
     <a class="btn btn--sm header-cta" href="contact.html#book">Book a free call</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
   </div>
@@ -70,19 +72,10 @@
         <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> No templates</li>
       </ul>
     </div>
-    <aside class="plan-card" aria-label="How your 48 hours are used">
-      <div class="plan-card__top">
-        <p class="plan-card__title">Your launch plan</p>
-        <p class="plan-card__clock">48<small>hours</small></p>
-      </div>
-      <ol class="timeline">
-        <li><span class="t-time">Before</span><div class="t-body"><strong>Free discovery call</strong><span class="t-note">30 minutes. Pages, style and a fixed price agreed.</span></div></li>
-        <li><span class="t-time">Hour 0</span><div class="t-body"><strong>We receive your content</strong><span class="t-note">Logo, words and photos. The clock starts.</span></div></li>
-        <li><span class="t-time">Hour 24</span><div class="t-body"><strong>Your design, for review</strong><span class="t-note">You see it, you comment, we revise.</span></div></li>
-        <li><span class="t-time">Hour 36</span><div class="t-body"><strong>Built and tested</strong><span class="t-note">On phones, tablets and desktops.</span></div></li>
-        <li><span class="t-time">Hour 48</span><div class="t-body"><strong>Live on your domain</strong><span class="t-note">Hosting set up. Support carries on.</span></div></li>
-      </ol>
-      <p class="plan-card__foot">For sites up to <mark class="ph">[NUMBER]</mark> pages. Bigger builds get a fixed date on the call.</p>
+    <aside class="quiz-card" data-quiz="hero" aria-labelledby="quiz-hero-title">
+      <p class="quiz-card__eyebrow">Two quick questions</p>
+      <h2 class="quiz-card__title" id="quiz-hero-title">Not sure where to start?</h2>
+      <p class="quiz-card__fallback">Have a look at <a class="text-link" href="services.html">what's included</a>, <a class="text-link" href="process.html">how it works</a>, <a class="text-link" href="pricing.html">pricing</a> or <a class="text-link" href="work.html">our work</a>.</p>
     </aside>
   </div>
 </section>
