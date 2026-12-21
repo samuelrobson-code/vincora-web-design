@@ -64,11 +64,11 @@ Search the HTML files for `class="ph"` to find them all.
 9. `[PHOTO OF JOE]`, `[PHOTO OF SAM]` (home and about). Replace the initials with `<img>` (4:5 ratio).
 10. About page: founder story and one line each on Joe and Sam.
 11. FAQ: how changes after launch work, and who owns the domain/hosting if a client leaves.
-12. `[PHONE NUMBER]` (footer, contact). Make it a `tel:` link. (Email is done: samuel@ and joe@vincora.co.uk.)
-13. `[REGISTERED COMPANY NAME AND NUMBER]` (footer, privacy).
+12. Done: email (samuel@ and joe@vincora.co.uk) and phone (07715 136815) are in the footer and contact page.
+13. Not a limited company yet, so no company name or number is shown. Add it to the footer and privacy page once registered.
 14. `[CAL.COM OR CALENDLY BOOKING EMBED HERE]` (contact.html, inside `#book`).
-15. Privacy page: retention period, and update the cookies line if you add analytics, chat or a booking embed.
-16. `https://YOUR-DOMAIN.co.uk` in every page's canonical, Open Graph and schema tags.
+15. Privacy page: retention is 6 months. Update the Cookies section if you add analytics, chat or a booking embed (e.g. Cal.com or Calendly).
+16. Done: canonical, Open Graph and schema tags use https://vincora.co.uk.
 17. Forms use Netlify Forms (`data-netlify="true"`, one form name per page). Email alerts to
     samuel@ and joe@vincora.co.uk are set in Netlify: Site configuration > Forms > Form notifications.
 
