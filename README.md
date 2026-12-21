@@ -62,7 +62,7 @@ Search the HTML files for `class="ph"` to find them all.
    Starter (Starting out, from £350, up to 5 pages), Standard (Growing, from £550, 6+ pages, online booking),
    Complete (Established, from £1,000, 15+ pages, blog, gallery and reviews). Starting out keeps two offers:
    50/50 payment and 10% referral. Budget options on each form follow these prices.
-9. `[PHOTO OF JOE]`, `[PHOTO OF SAM]` (home and about). Replace the initials with `<img>` (4:5 ratio).
+9. Done: photos of Joe and Sam (assets/img/team/, 640x800 WebP, cropped from one group photo).
 10. About page: founder story and one line each on Joe and Sam.
 11. Done: FAQ answers for changes after launch (free for 7 days) and domain/hosting (we manage it and renewals).
 12. Done: email (samuel@ and joe@vincora.co.uk) and phone (07715 136815) are in the footer and contact page.
