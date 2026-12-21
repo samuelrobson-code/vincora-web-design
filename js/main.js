@@ -175,7 +175,7 @@
           if (summary) {
             summary.hidden = false;
             summary.textContent =
-              "Sorry, that didn't send. Please try again, or email us directly.";
+              "Sorry, that didn't send. Please try again, or email us at samuel@vincora.co.uk.";
             summary.focus();
           }
         });

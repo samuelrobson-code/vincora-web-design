@@ -69,9 +69,9 @@ Search the HTML files for `class="ph"` to find them all.
 14. `[CAL.COM OR CALENDLY BOOKING EMBED HERE]` (contact.html, inside `#book`).
 15. Privacy page: retention period, and update the cookies line if you add analytics, chat or a booking embed.
 16. `https://YOUR-DOMAIN.co.uk` in every page's canonical, Open Graph and schema tags.
-17. **Connect the forms.** Both forms (contact and pricing) currently validate and show a success message
-    but send nothing. Set the form's `action` to a form service endpoint (e.g. Formspree) and the
-    script will post to it. On Netlify you can use Netlify Forms instead.
+17. Forms are connected to FormSubmit (formsubmit.co). Every form posts to samuel@vincora.co.uk
+    with a copy to joe@vincora.co.uk (the hidden `_cc` field). The first submission sends an
+    activation email to samuel@ that must be confirmed before enquiries are delivered.
 
 ## Assumptions made (check these)
 
