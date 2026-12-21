@@ -51,7 +51,7 @@ Search the HTML files for `class="ph"` to find them all.
 1. **Logo.** The symbol in the header, footer and favicon is a redraw from the logo overview image,
    because the SVG files weren't shared. Replace it with the official `Vincora-horizontal.svg` (on graphite)
    and the official favicon files from the "1 On graphite" folder.
-2. `[NUMBER]` - maximum pages covered by the 48-hour promise (process, FAQ).
+2. Done: the 48-hour promise covers up to 5 pages (process, FAQ). `[NUMBER] pages` on the three stage pages is each package's page count.
 3. `[X]` - revision rounds included (home, process, pricing).
 4. `[REVIEW RATING OR CLIENT LOGOS HERE]` - trust strip on the homepage.
 5. `[PORTFOLIO PROJECT 1-3]`, `[INDUSTRY]`, `[ONE-LINE RESULT]` and the "Screenshot here" frames (home and work).
