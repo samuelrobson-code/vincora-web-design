@@ -718,6 +718,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .case:first-child { border-top: 0; padding-top: 0; }
 .case:nth-child(even) .case__media { order: 2; }
 .case h2 { font-size: var(--step-3); margin-top: var(--s-2); }
+.case__about { margin-top: var(--s-3); color: var(--ink-soft); font-size: var(--step-1); line-height: 1.5; }
 .case dl { margin-top: var(--s-6); display: grid; gap: 0; border-top: 1px solid var(--line-light); }
 .case dl > div { padding-block: var(--s-4); border-bottom: 1px solid var(--line-light); }
 .case dt {

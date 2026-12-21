@@ -54,9 +54,9 @@ Search the HTML files for `class="ph"` to find them all.
 2. Done: the 48-hour promise covers up to 5 pages (process, FAQ). `[NUMBER] pages` on the three stage pages is each package's page count.
 3. Done: one round of revisions is included (home, process, pricing).
 4. `[REVIEW RATING OR CLIENT LOGOS HERE]` - trust strip on the homepage.
-5. `[PORTFOLIO PROJECT 1-3]`, `[INDUSTRY]`, `[ONE-LINE RESULT]` and the "Screenshot here" frames (home and work).
-   Put a screenshot in each `.browser__screen` as an `<img>` with `loading="lazy"`, `width`, `height` and alt text.
-6. Case study fields on work.html: client, problem, what we built, live link, result.
+5. Done: Our work (work.html) and the homepage cards show Westerman & Co, Adwick Park Foresters FC and
+   Doncaster Doors & Joinery. Screenshots are in assets/img/work/ (720 and 1440 wide WebP, 16:10).
+6. Results: none are shown yet. Add a real result (e.g. more enquiries) to a case study once a client has one.
 7. `[CLIENT TESTIMONIAL HERE]`, `[CLIENT NAME]`, `[BUSINESS]` (home).
 8. Pricing page: package names, prices and "who it's for", and the packages heading.
    Established is bespoke: no price or packages, just a request for a bespoke offering.
