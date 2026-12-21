@@ -147,7 +147,7 @@
         }
       };
 
-      /* Posts to the form's action when one is set (e.g. Formspree or Netlify Forms).
+      /* Posts to the form's action (Netlify Forms, action="/").
          With no action set, it only shows the success message: connect a form service before launch. */
       var action = form.getAttribute("action");
       if (!action) {
@@ -158,16 +158,23 @@
         button.disabled = true;
         button.textContent = "Sending…";
       }
+      /* Netlify Forms expects a URL-encoded post that includes the hidden form-name field.
+         Give up after 20 seconds so the button never sits on "Sending…" forever. */
+      var controller = window.AbortController ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
       fetch(action, {
         method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" }
+        body: new URLSearchParams(new FormData(form)).toString(),
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        signal: controller ? controller.signal : undefined
       })
         .then(function (res) {
+          if (timer) clearTimeout(timer);
           if (!res.ok) throw new Error("Request failed");
           showSuccess();
         })
         .catch(function () {
+          if (timer) clearTimeout(timer);
           if (button) {
             button.disabled = false;
             button.textContent = button.getAttribute("data-label") || "Send";

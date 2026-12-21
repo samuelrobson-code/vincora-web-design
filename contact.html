@@ -66,12 +66,11 @@
     <div class="form-card" id="enquiry">
       <h2>Send us your project</h2>
       <p>Prefer to write it down? Fill this in and we'll reply within one working day.</p>
-      <form class="form" id="contact-form" action="https://formsubmit.co/ajax/samuel@vincora.co.uk" method="post" novalidate data-validate data-success="contact-success">
+      <form class="form" id="contact-form" name="contact" action="/" method="post" data-netlify="true" netlify-honeypot="bot-field" novalidate data-validate data-success="contact-success">
         <p class="form-error-summary" role="alert" tabindex="-1" hidden></p>
-        <input type="hidden" name="_subject" value="New enquiry from the VINCORA website">
-        <input type="hidden" name="_cc" value="joe@vincora.co.uk">
-        <input type="hidden" name="_template" value="table">
-        <input type="text" name="_honey" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="form-name" value="contact">
+        <input type="hidden" name="subject" value="New enquiry from the VINCORA website">
+        <input type="text" name="bot-field" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="field" data-msg-required="Please tell us your name.">
           <label for="contact-form-name">Your name</label>
           <input id="contact-form-name" name="name" type="text" autocomplete="name" required aria-describedby="contact-form-name-err">
