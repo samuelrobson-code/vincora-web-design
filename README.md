@@ -64,7 +64,7 @@ Search the HTML files for `class="ph"` to find them all.
 9. `[PHOTO OF JOE]`, `[PHOTO OF SAM]` (home and about). Replace the initials with `<img>` (4:5 ratio).
 10. About page: founder story and one line each on Joe and Sam.
 11. FAQ: how changes after launch work, and who owns the domain/hosting if a client leaves.
-12. `[EMAIL ADDRESS]`, `[PHONE NUMBER]` (footer, contact, privacy). Make them `mailto:` and `tel:` links.
+12. `[PHONE NUMBER]` (footer, contact). Make it a `tel:` link. (Email is done: samuel@ and joe@vincora.co.uk.)
 13. `[REGISTERED COMPANY NAME AND NUMBER]` (footer, privacy).
 14. `[CAL.COM OR CALENDLY BOOKING EMBED HERE]` (contact.html, inside `#book`).
 15. Privacy page: retention period, and update the cookies line if you add analytics, chat or a booking embed.

@@ -1180,6 +1180,8 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .contact-lines li { display: grid; grid-template-columns: 20px 1fr; gap: var(--s-3); padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
 .contact-lines svg { width: 20px; height: 20px; color: var(--purple); margin-top: 0.15rem; }
 .contact-lines span { display: block; font-size: var(--text-meta); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mist); }
+.contact-lines a { color: var(--paper); text-decoration: none; overflow-wrap: anywhere; }
+.contact-lines a:hover { text-decoration: underline; text-decoration-color: var(--purple); text-underline-offset: 4px; }
 
 /* ---------- Prose (privacy) ---------- */
 .prose { max-width: 44rem; }
