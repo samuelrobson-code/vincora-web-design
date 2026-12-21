@@ -885,15 +885,20 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
   box-shadow: 0 24px 48px -24px rgba(14, 15, 18, 0.07), inset 0 3px 0 var(--purple);
 }
 .package__tag {
-  align-self: flex-start;
-  order: -1;
-  margin-bottom: var(--s-4);
+  position: absolute;
+  top: 0;
+  left: var(--s-6);
+  transform: translateY(-50%);
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  background: var(--purple);
+  color: var(--graphite-950);
+  line-height: 1.4;
   font-family: var(--font-display);
   font-size: var(--text-meta);
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--lavender);
 }
 .package h3 { font-size: var(--step-1); }
 .package__stage { display: block; margin-top: var(--s-1); font-family: var(--font-display); font-size: var(--text-meta); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
