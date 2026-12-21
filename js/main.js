@@ -41,7 +41,7 @@
   }
 
   /* Draw the process line when it enters the viewport */
-  var lines = document.querySelectorAll(".process, [data-journey]");
+  var lines = document.querySelectorAll(".process, [data-journey], .fears");
   if (lines.length) {
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(
@@ -59,6 +59,32 @@
     } else {
       lines.forEach(function (el) { el.classList.add("is-drawn"); });
     }
+  }
+
+  /* Trust figures: count from data-from to the number in the page, once, as they come into view.
+     The page always holds the real number, so no script or reduced motion just shows it. */
+  var counts = document.querySelectorAll("[data-count]");
+  if (counts.length && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var countUp = function (el) {
+      var to = parseInt(el.textContent, 10), from = parseInt(el.getAttribute("data-from"), 10) || 0;
+      if (isNaN(to) || to === from) return;
+      el.style.minWidth = el.offsetWidth + "px"; /* hold the final width so nothing shifts */
+      var dur = 1100 + Math.min(600, Math.abs(to - from) * 4), start = null;
+      el.textContent = from;
+      function frame(now) {
+        if (start === null) start = now;
+        var t = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(from + (to - from) * e);
+        if (t < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    };
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { cio.unobserve(entry.target); countUp(entry.target); }
+      });
+    }, { threshold: 0.6 });
+    counts.forEach(function (el) { cio.observe(el); });
   }
 
   /* FAQ: keep one answer open at a time (native <details> stays keyboard accessible) */

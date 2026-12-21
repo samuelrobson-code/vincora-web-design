@@ -1428,6 +1428,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
    node pings as it passes. Reduced motion: everything shown at once, no spark. */
 .journey {
   --n: 6;
+  --journey-bg: var(--paper);
   --run: 2.6s;      /* first play-through */
   --loop: 7s;       /* replay period */
   --rest: 3.4s;     /* when the replays begin */
@@ -1452,7 +1453,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
   background: var(--white);
   border: 1px solid var(--line-light-strong);
   color: var(--purple-deep);
-  box-shadow: 0 0 0 6px var(--paper);
+  box-shadow: 0 0 0 6px var(--journey-bg);
   transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease;
 }
 .journey__node svg { width: 22px; height: 22px; }
@@ -1500,7 +1501,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .journey { --clock-h: 2.75rem; }
 .journey__clock {
   position: relative;
-  margin-left: calc(100% / var(--n) * 2.5);
+  margin-left: calc(100% / var(--n) * var(--clock-from, 2.5));
   margin-right: calc(100% / var(--n) * 0.5);
   border: 1.5px solid var(--purple-deep);
   border-bottom: 0;
@@ -1513,7 +1514,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
   top: 0; left: 50%;
   transform: translate(-50%, -50%);
   padding: 0.2rem 0.7rem;
-  background: var(--paper);
+  background: var(--journey-bg);
   font-family: var(--font-display);
   font-size: var(--text-meta);
   font-weight: 500;
@@ -1544,7 +1545,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
       journey-ping var(--loop) ease-out calc(var(--rest) + var(--loop) * 0.42 * var(--i) / (var(--n) - 1)) infinite;
   }
   .journey.is-drawn .journey__clock {
-    animation: journey-clock 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--run) * 2 / (var(--n) - 1)) both;
+    animation: journey-clock 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--run) * var(--clock-i, 2) / (var(--n) - 1)) both;
   }
 }
 @keyframes journey-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -1570,9 +1571,9 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
   100% { transform: scale(1); }
 }
 @keyframes journey-ping {
-  0% { box-shadow: 0 0 0 6px var(--paper), 0 0 0 6px rgba(124, 92, 250, 0.5); }
-  14% { box-shadow: 0 0 0 6px var(--paper), 0 0 0 20px rgba(124, 92, 250, 0); }
-  100% { box-shadow: 0 0 0 6px var(--paper), 0 0 0 20px rgba(124, 92, 250, 0); }
+  0% { box-shadow: 0 0 0 6px var(--journey-bg), 0 0 0 6px rgba(124, 92, 250, 0.5); }
+  14% { box-shadow: 0 0 0 6px var(--journey-bg), 0 0 0 20px rgba(124, 92, 250, 0); }
+  100% { box-shadow: 0 0 0 6px var(--journey-bg), 0 0 0 20px rgba(124, 92, 250, 0); }
 }
 @keyframes journey-clock {
   from { opacity: 0; transform: scaleX(0.2); }
@@ -1603,7 +1604,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
   .journey__fill { transform-origin: top; }
   /* The track ends at the last node: cover the stretch beside the last step's text */
   .journey__step:last-child { position: relative; }
-  .journey__step:last-child::after { content: ""; position: absolute; left: 0; top: var(--node); bottom: 0; width: var(--node); background: var(--paper); }
+  .journey__step:last-child::after { content: ""; position: absolute; left: 0; top: var(--node); bottom: 0; width: var(--node); background: var(--journey-bg); }
   .journey__spark { top: 0; left: 50%; margin: -5px 0 0 -5px; }
   @media (prefers-reduced-motion: no-preference) {
     .js .journey:not(.is-drawn) .journey__fill { transform: scaleY(0); }
@@ -1625,3 +1626,34 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
   42% { top: 100%; opacity: 0; }
   100% { top: 100%; opacity: 0; }
 }
+
+/* Journey on a dark section (homepage) */
+.journey--dark { --journey-bg: var(--graphite-900); }
+.journey--dark .journey__node { background: var(--graphite-800); border-color: var(--line-strong); color: var(--lavender); }
+.journey--dark .journey__step:last-child .journey__node { background: var(--purple); border-color: var(--purple); color: var(--graphite-950); }
+.journey--dark .journey__time { color: var(--lavender); }
+.journey--dark .journey__step p { color: var(--mist); }
+.journey--dark .journey__track { background: var(--line-strong); }
+.journey--dark .journey__fill { background: var(--purple); }
+.journey--dark .journey__clock { border-color: var(--purple); }
+.journey--dark .journey__clock span { color: var(--lavender); }
+
+/* Trust figures count up (or down) once as they come into view; tabular digits stop the width shifting */
+.trust strong .count { font: inherit; color: inherit; font-variant-numeric: tabular-nums; display: inline-block; text-align: right; }
+
+/* "Sound familiar?": each complaint is struck through, then the fix rises in beneath it */
+.fear__strike {
+  background-image: linear-gradient(var(--purple-deep), var(--purple-deep));
+  background-repeat: no-repeat;
+  background-position: 0 58%;
+  background-size: 100% 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .fears:not(.is-drawn) .fear__strike { background-size: 0% 2px; }
+  .js .fears:not(.is-drawn) .fear__fix { opacity: 0; transform: translateY(12px); }
+  .js .fears:not(.is-drawn) .fear__icon { transform: scale(0.6); opacity: 0; }
+  .fears .fear__strike { transition: background-size 0.8s cubic-bezier(0.65, 0, 0.35, 1) calc(0.25s + var(--i, 0) * 0.35s), color 0.6s ease calc(0.6s + var(--i, 0) * 0.35s); }
+  .fears .fear__fix { transition: opacity 0.6s ease calc(1s + var(--i, 0) * 0.35s), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(1s + var(--i, 0) * 0.35s); }
+  .fears .fear__icon { transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--i, 0) * 0.35s), opacity 0.3s ease calc(var(--i, 0) * 0.35s); }
+}
+.fears.is-drawn .fear__strike, .no-js .fear__strike { color: var(--ink-soft); }
