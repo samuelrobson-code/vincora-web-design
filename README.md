@@ -52,18 +52,19 @@ Search the HTML files for `class="ph"` to find them all.
    because the SVG files weren't shared. Replace it with the official `Vincora-horizontal.svg` (on graphite)
    and the official favicon files from the "1 On graphite" folder.
 2. Done: the 48-hour promise covers up to 5 pages (process, FAQ). `[NUMBER] pages` on the three stage pages is each package's page count.
-3. `[X]` - revision rounds included (home, process, pricing).
+3. Done: one round of revisions is included (home, process, pricing).
 4. `[REVIEW RATING OR CLIENT LOGOS HERE]` - trust strip on the homepage.
 5. `[PORTFOLIO PROJECT 1-3]`, `[INDUSTRY]`, `[ONE-LINE RESULT]` and the "Screenshot here" frames (home and work).
    Put a screenshot in each `.browser__screen` as an `<img>` with `loading="lazy"`, `width`, `height` and alt text.
 6. Case study fields on work.html: client, problem, what we built, live link, result.
 7. `[CLIENT TESTIMONIAL HERE]`, `[CLIENT NAME]`, `[BUSINESS]` (home).
 8. Pricing page: package names, prices and "who it's for", and the packages heading.
+   Established is bespoke: no price or packages, just a request for a bespoke offering.
    The same on the three stage pages, plus each page's offers (the "e.g." text is only a suggestion)
    and its budget options on the quote form, which are guesses.
 9. `[PHOTO OF JOE]`, `[PHOTO OF SAM]` (home and about). Replace the initials with `<img>` (4:5 ratio).
 10. About page: founder story and one line each on Joe and Sam.
-11. FAQ: changes after launch done (free for 7 days, then quoted). Still to do: who owns the domain/hosting if a client leaves.
+11. Done: FAQ answers for changes after launch (free for 7 days) and domain/hosting (we manage it and renewals).
 12. Done: email (samuel@ and joe@vincora.co.uk) and phone (07715 136815) are in the footer and contact page.
 13. Not a limited company yet, so no company name or number is shown. Add it to the footer and privacy page once registered.
 14. `[CAL.COM OR CALENDLY BOOKING EMBED HERE]` (contact.html, inside `#book`).
