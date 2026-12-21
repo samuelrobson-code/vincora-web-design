@@ -409,7 +409,7 @@
      like the nodes in the Vincora mark. On the homepage it grows once from its largest hub, then rests.
      No loops, no libraries. Reduced motion, a hidden tab or no canvas support get the still image. */
   var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var COL = { link: "107,113,128", node: "142,108,255", lav: "196,181,253", dust: "164,168,179" };
+  var COL = { link: "107,113,128", node: "142,108,255", lav: "196,181,253", dust: "164,168,179", spark: "221,214,254" };
 
   function rng(seed) {
     var a = seed >>> 0;
@@ -533,7 +533,7 @@
       });
     }
     out.forEach(function (o) { if (o.depth < 0) o.depth = Math.round(rand() * maxDepth); });
-    return { nodes: out, edges: edges, dust: dust, maxDepth: maxDepth };
+    return { nodes: out, edges: edges, dust: dust, maxDepth: maxDepth, adj: adj };
   }
 
   function drawSky(ctx, sky, t) {
@@ -564,6 +564,12 @@
     });
   }
 
+  /* Sparks: every few seconds a small light runs a few links through the network, and each node it
+     reaches glows briefly. At most two at a time, only while the sky is on screen and the tab is open.
+     The still sky is cached, so a spark frame is one image copy plus a few small strokes. */
+  var SPARK = { speed: 105, tail: 34, glow: 1100, gapMin: 1800, gapMax: 4600, max: 2 };
+  function rgba(c, a) { return "rgba(" + c + "," + Math.max(0, a).toFixed(3) + ")"; }
+
   function initConstellation(canvas) {
     var ctx = canvas.getContext && canvas.getContext("2d");
     if (!ctx) return;
@@ -571,6 +577,9 @@
     var mode = canvas.getAttribute("data-constellation") || "page";
     var grow = canvas.hasAttribute("data-grow");
     var sky = null, lastW = 0, lastH = 0, grown = !grow;
+    var base = document.createElement("canvas"), bctx = base.getContext("2d");
+    var sparks = [], glows = [], running = false, timer = null, last = 0;
+    var ready = !grow, inView = !("IntersectionObserver" in window);
 
     function size() {
       var rect = canvas.getBoundingClientRect();
@@ -578,35 +587,136 @@
       if (!w || !h || (w === lastW && h === lastH)) return false;
       lastW = w; lastH = h;
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = w * dpr; canvas.height = h * dpr;
+      canvas.width = base.width = w * dpr; canvas.height = base.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       sky = buildSky(w, h, seed, mode);
+      drawSky(bctx, sky, Infinity);
+      sparks = []; glows = [];
       return true;
     }
-    function still() { if (!sky) return; ctx.clearRect(0, 0, lastW, lastH); drawSky(ctx, sky, Infinity); }
+    function still() { if (!sky) return; ctx.clearRect(0, 0, lastW, lastH); ctx.drawImage(base, 0, 0, lastW, lastH); }
+
+    function canSpark() { return ready && inView && !document.hidden && !REDUCED.matches && sky && sky.edges.length; }
+    function schedule(delay) {
+      clearTimeout(timer);
+      timer = setTimeout(spawn, delay != null ? delay : SPARK.gapMin + Math.random() * (SPARK.gapMax - SPARK.gapMin));
+    }
+    function kick() { if (!timer && canSpark()) schedule(700 + Math.random() * 1400); }
+    function spawn() {
+      timer = null;
+      if (!canSpark()) return; /* kick() starts it again when the sky is back on screen */
+      if (sparks.length < SPARK.max) {
+        var path = walk();
+        if (path) { sparks.push({ path: path, seg: 0, dist: 0, trav: 0 }); start(); }
+      }
+      schedule();
+    }
+    /* A short wander from a node, never doubling back, favouring the clearer parts of the sky */
+    function walk() {
+      var nodes = sky.nodes, adj = sky.adj;
+      for (var tries = 0; tries < 16; tries++) {
+        var s = Math.floor(Math.random() * nodes.length);
+        if (!adj[s].length || Math.random() > nodes[s].d) continue;
+        var path = [s], hops = 2 + Math.floor(Math.random() * 4);
+        while (path.length <= hops) {
+          var next = adj[path[path.length - 1]].filter(function (nb) { return path.indexOf(nb) < 0; });
+          if (!next.length) break;
+          path.push(next[Math.floor(Math.random() * next.length)]);
+        }
+        if (path.length > 1) return path;
+      }
+      return null;
+    }
+    function start() {
+      if (running) return;
+      running = true; last = 0;
+      requestAnimationFrame(tick);
+    }
+    function drawGlow(g, now) {
+      var k = (now - g.t0) / SPARK.glow;
+      if (k >= 1) return false;
+      var o = sky.nodes[g.i];
+      var a = (k < 0.12 ? k / 0.12 : 1 - smooth(0.12, 1, k)) * g.s * (0.45 + 0.55 * o.d);
+      var rad = o.r * 3.2 + 5;
+      var rg = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, rad);
+      rg.addColorStop(0, rgba(COL.lav, 0.38 * a));
+      rg.addColorStop(1, rgba(COL.lav, 0));
+      ctx.fillStyle = rg;
+      ctx.beginPath(); ctx.arc(o.x, o.y, rad, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = rgba(COL.spark, 0.75 * a);
+      ctx.beginPath(); ctx.arc(o.x, o.y, o.r * (1 + 0.2 * a), 0, 6.2832); ctx.fill();
+      return true;
+    }
+    function drawSpark(s, a, b, len) {
+      var ux = (b.x - a.x) / len, uy = (b.y - a.y) / len;
+      var hx = a.x + ux * s.dist, hy = a.y + uy * s.dist;
+      var t0 = Math.max(0, s.dist - SPARK.tail), tx = a.x + ux * t0, ty = a.y + uy * t0;
+      var vis = Math.min(1, s.trav / 20) * (0.4 + 0.6 * Math.min(a.d, b.d));
+      var lg = ctx.createLinearGradient(tx, ty, hx, hy);
+      lg.addColorStop(0, rgba(COL.spark, 0));
+      lg.addColorStop(1, rgba(COL.spark, 0.7 * vis));
+      ctx.strokeStyle = lg; ctx.lineWidth = 1.4; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(hx, hy); ctx.stroke();
+      var rg = ctx.createRadialGradient(hx, hy, 0, hx, hy, 7);
+      rg.addColorStop(0, rgba(COL.spark, 0.5 * vis));
+      rg.addColorStop(1, rgba(COL.spark, 0));
+      ctx.fillStyle = rg;
+      ctx.beginPath(); ctx.arc(hx, hy, 7, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = rgba("255,255,255", 0.9 * vis);
+      ctx.beginPath(); ctx.arc(hx, hy, 1.3, 0, 6.2832); ctx.fill();
+    }
+    function tick(now) {
+      if (!sky) { running = false; return; }
+      var dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+      last = now;
+      still();
+      glows = glows.filter(function (g) { return drawGlow(g, now); });
+      sparks = sparks.filter(function (s) {
+        var step = SPARK.speed * dt;
+        s.dist += step; s.trav += step;
+        var a = sky.nodes[s.path[s.seg]], b = sky.nodes[s.path[s.seg + 1]], len = Math.hypot(b.x - a.x, b.y - a.y);
+        while (s.dist >= len) {
+          s.dist -= len; s.seg++;
+          var end = s.seg >= s.path.length - 1;
+          glows.push({ i: s.path[s.seg], t0: now, s: end ? 1 : 0.5 });
+          if (end) return false;
+          a = b; b = sky.nodes[s.path[s.seg + 1]]; len = Math.hypot(b.x - a.x, b.y - a.y);
+        }
+        drawSpark(s, a, b, len);
+        return true;
+      });
+      if (sparks.length || glows.length) requestAnimationFrame(tick);
+      else { running = false; still(); }
+    }
+
     function animate() {
       grown = true;
       if (!sky) return;
-      if (REDUCED.matches || document.hidden || !sky.nodes.length) { still(); return; }
-      /* One-off reveal, about 1.2s in total, then it stops for good */
-      var step = Math.min(160, 1200 / Math.max(1, sky.maxDepth + 1)), start = null;
+      if (REDUCED.matches || document.hidden || !sky.nodes.length) { still(); ready = true; kick(); return; }
+      /* One-off reveal, about 1.2s in total; the sparks begin once it has settled */
+      var step = Math.min(160, 1200 / Math.max(1, sky.maxDepth + 1)), begin = null;
       function frame(now) {
-        if (start === null) start = now;
-        var t = (now - start) / step;
+        if (begin === null) begin = now;
+        var t = (now - begin) / step;
         ctx.clearRect(0, 0, lastW, lastH);
         drawSky(ctx, sky, t);
         if (t < sky.maxDepth + 1.2) requestAnimationFrame(frame);
+        else { still(); ready = true; kick(); }
       }
       requestAnimationFrame(frame);
     }
     size();
     if (!grow) still();
-    else if ("IntersectionObserver" in window) {
+    if ("IntersectionObserver" in window) {
       var seen = new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) { seen.disconnect(); animate(); }
+        inView = entries[0].isIntersecting;
+        if (inView && grow && !grown) animate();
+        kick();
       }, { threshold: 0.2 });
       seen.observe(canvas);
-    } else animate();
+    } else if (grow) animate();
+    document.addEventListener("visibilitychange", kick);
 
     if ("ResizeObserver" in window) {
       var queued = false;
@@ -616,7 +726,6 @@
         requestAnimationFrame(function () {
           queued = false;
           if (size() && grown) still();
-          else if (sky && !grown && !grow) still();
         });
       }).observe(canvas);
     }
