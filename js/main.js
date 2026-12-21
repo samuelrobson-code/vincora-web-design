@@ -233,15 +233,15 @@
     },
     results: {
       "speed": { href: "process.html", title: "How the 48 hours works", text: "Every step from the free call to launch day, and what we need from you to start the clock.", cta: "See our process" },
-      "price": { href: "pricing.html", title: "How pricing works", text: "Websites from \u00a3350, monthly plans with SEO from \u00a3550, and a fixed quote agreed in writing before we start.", cta: "See pricing" },
+      "price": { href: "pricing.html", title: "How pricing works", text: "Websites from \u00a3350, priced by size, with a fixed quote agreed in writing before we start.", cta: "See pricing" },
       "work": { href: "work.html", title: "Our work", text: "Websites we've built, with the story behind each one.", cta: "See our work" },
       "included": { href: "services.html", title: "What's included", text: "Design, build, mobile, SEO basics, hosting and support, all in one clear quote.", cta: "See what's included" }
     },
     /* When the visitor wants to know the cost, send them to the pricing page for their stage */
     sizePricing: {
       "small": { href: "pricing-starting-out.html", title: "Pricing for businesses starting out", text: "Websites from \u00a3350 for businesses turning over up to \u00a310k a month, with your quote agreed in writing before we start.", cta: "See pricing for starting out" },
-      "medium": { href: "pricing-growing.html", title: "Pricing for growing businesses", text: "Website and SEO plans from \u00a3550 a month for businesses turning over \u00a310k to \u00a350k a month, with a 6-month minimum.", cta: "See pricing for growing businesses" },
-      "large": { href: "pricing-established.html", title: "Pricing for established businesses", text: "Website, SEO and Google Ads plans from \u00a31,000 a month for established businesses, with a 6-month minimum.", cta: "See pricing for established businesses" }
+      "medium": { href: "pricing-growing.html", title: "Pricing for growing businesses", text: "Websites of 6 or more pages from \u00a3550 for businesses turning over \u00a310k to \u00a350k a month, with your quote agreed in writing before we start.", cta: "See pricing for growing businesses" },
+      "large": { href: "pricing-established.html", title: "Pricing for established businesses", text: "Websites of 15 or more pages from \u00a31,000 for established businesses, with your quote agreed in writing before we start.", cta: "See pricing for established businesses" }
     }
   };
 
