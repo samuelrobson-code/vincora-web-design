@@ -41,7 +41,7 @@
   }
 
   /* Draw the process line when it enters the viewport */
-  var lines = document.querySelectorAll(".process");
+  var lines = document.querySelectorAll(".process, [data-journey]");
   if (lines.length) {
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(
