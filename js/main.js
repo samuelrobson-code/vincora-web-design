@@ -239,9 +239,9 @@
     },
     /* When the visitor wants to know the cost, send them to the pricing page for their stage */
     sizePricing: {
-      "small": { href: "pricing-starting-out.html", title: "Pricing for businesses starting out", text: "Websites from \u00a3350 for businesses turning over up to \u00a310k a month, with your quote agreed in writing before we start.", cta: "See pricing for starting out" },
-      "medium": { href: "pricing-growing.html", title: "Pricing for growing businesses", text: "Websites of 6 or more pages from \u00a3550 for businesses turning over \u00a310k to \u00a350k a month, with your quote agreed in writing before we start.", cta: "See pricing for growing businesses" },
-      "large": { href: "pricing-established.html", title: "Pricing for established businesses", text: "Websites of 15 or more pages from \u00a31,000 for established businesses, with your quote agreed in writing before we start.", cta: "See pricing for established businesses" }
+      "small": { href: "pricing-starting-out.html", title: "Pricing for businesses starting out", text: "Starter websites of up to 5 pages from \u00a3350, with your quote agreed in writing before we start.", cta: "See pricing for starting out" },
+      "medium": { href: "pricing-growing.html", title: "Pricing for growing businesses", text: "Standard websites of 6 or more pages from \u00a3550, with your quote agreed in writing before we start.", cta: "See pricing for growing businesses" },
+      "large": { href: "pricing-established.html", title: "Pricing for established businesses", text: "Complete websites of 15 or more pages from \u00a31,000, with your quote agreed in writing before we start.", cta: "See pricing for established businesses" }
     }
   };
 
