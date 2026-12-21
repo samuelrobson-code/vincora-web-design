@@ -470,6 +470,9 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .trust strong { font-family: var(--font-display); font-weight: 500; font-size: var(--step-2); letter-spacing: -0.02em; line-height: 1.15; }
 .trust span { font-size: var(--text-sm); color: var(--mist); }
 .trust .rating-slot { font-size: var(--text-sm); color: var(--mist); text-align: center; padding: var(--s-4) 0; border-top: 1px solid var(--line); }
+.trust .nowrap { white-space: nowrap; }
+.trust .rating-slot a { color: var(--paper); text-decoration: none; }
+.trust .rating-slot a:hover { text-decoration: underline; text-decoration-color: var(--purple); text-underline-offset: 4px; }
 @media (max-width: 860px) {
   .trust ul { grid-template-columns: 1fr 1fr; }
   .trust li { padding: var(--s-5) var(--s-4); }

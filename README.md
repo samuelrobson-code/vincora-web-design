@@ -53,11 +53,11 @@ Search the HTML files for `class="ph"` to find them all.
    and the official favicon files from the "1 On graphite" folder.
 2. Done: the 48-hour promise covers up to 5 pages (process, FAQ). `[NUMBER] pages` on the three stage pages is each package's page count.
 3. Done: one round of revisions is included (home, process, pricing).
-4. `[REVIEW RATING OR CLIENT LOGOS HERE]` - trust strip on the homepage.
+4. Trust strip lists the three clients by name. Swap in a Google rating once you have reviews.
 5. Done: Our work (work.html) and the homepage cards show Westerman & Co, Adwick Park Foresters FC and
    Doncaster Doors & Joinery. Screenshots are in assets/img/work/ (720 and 1440 wide WebP, 16:10).
 6. Results: none are shown yet. Add a real result (e.g. more enquiries) to a case study once a client has one.
-7. `[CLIENT TESTIMONIAL HERE]`, `[CLIENT NAME]`, `[BUSINESS]` (home).
+7. Testimonials section removed from the homepage until there are real reviews (restore it from git history).
 8. Done: one package per stage, all one-off website builds priced by size (no monthly plans yet).
    Starter (Starting out, from £350, up to 5 pages), Standard (Growing, from £550, 6+ pages, online booking),
    Complete (Established, from £1,000, 15+ pages, blog, gallery and reviews). Starting out keeps two offers:
