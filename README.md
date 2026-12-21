@@ -63,7 +63,7 @@ Search the HTML files for `class="ph"` to find them all.
    Complete (Established, from £1,000, 15+ pages, blog, gallery and reviews). Starting out keeps two offers:
    50/50 payment and 10% referral. Budget options on each form follow these prices.
 9. Done: photos of Joe and Sam (assets/img/team/, 640x800 WebP, cropped from one group photo).
-10. About page: founder story and one line each on Joe and Sam.
+10. Done: About page founder story and one line each on Joe and Sam.
 11. Done: FAQ answers for changes after launch (free for 7 days) and domain/hosting (we manage it and renewals).
 12. Done: email (samuel@ and joe@vincora.co.uk) and phone (07715 136815) are in the footer and contact page.
 13. Not a limited company yet, so no company name or number is shown. Add it to the footer and privacy page once registered.
