@@ -58,10 +58,10 @@ Search the HTML files for `class="ph"` to find them all.
    Doncaster Doors & Joinery. Screenshots are in assets/img/work/ (720 and 1440 wide WebP, 16:10).
 6. Results: none are shown yet. Add a real result (e.g. more enquiries) to a case study once a client has one.
 7. `[CLIENT TESTIMONIAL HERE]`, `[CLIENT NAME]`, `[BUSINESS]` (home).
-8. Pricing page: package names, prices and "who it's for", and the packages heading.
-   Established is bespoke: no price or packages, just a request for a bespoke offering.
-   The same on the three stage pages, plus each page's offers (the "e.g." text is only a suggestion)
-   and its budget options on the quote form, which are guesses.
+8. Done: one package per stage. Starter (Starting out, from £350 one-off, 5 pages), Standard (Growing,
+   from £550 a month, 6+ pages, SEO and online booking), Complete (Established, from £1,000 a month, 15+ pages,
+   SEO and Google Ads). Starting out keeps two offers: 50/50 payment and 10% referral. The budget options on
+   each quote form are guesses.
 9. `[PHOTO OF JOE]`, `[PHOTO OF SAM]` (home and about). Replace the initials with `<img>` (4:5 ratio).
 10. About page: founder story and one line each on Joe and Sam.
 11. Done: FAQ answers for changes after launch (free for 7 days) and domain/hosting (we manage it and renewals).
