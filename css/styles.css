@@ -509,7 +509,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
   line-height: 1.6;
 }
 .fear__quote + .fear__fix { margin-top: var(--s-5); border-top: 1px solid var(--line-light); }
-.fear__fix b { color: var(--purple-deep); font-weight: 600; }
+.fear__fix b { color: #6d4ae8; font-weight: 600; } /* 5.5:1 on white */
 .fear__icon {
   width: 40px; height: 40px;
   display: grid; place-items: center;
@@ -576,7 +576,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
   content: "0" counter(step);
   display: block;
   font-size: var(--text-sm);
-  color: var(--graphite-500);
+  color: var(--mist);
   margin-bottom: var(--s-1);
   letter-spacing: 0.04em;
 }
