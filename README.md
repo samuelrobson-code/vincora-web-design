@@ -63,7 +63,7 @@ Search the HTML files for `class="ph"` to find them all.
    and its budget options on the quote form, which are guesses.
 9. `[PHOTO OF JOE]`, `[PHOTO OF SAM]` (home and about). Replace the initials with `<img>` (4:5 ratio).
 10. About page: founder story and one line each on Joe and Sam.
-11. FAQ: how changes after launch work, and who owns the domain/hosting if a client leaves.
+11. FAQ: changes after launch done (free for 7 days, then quoted). Still to do: who owns the domain/hosting if a client leaves.
 12. Done: email (samuel@ and joe@vincora.co.uk) and phone (07715 136815) are in the footer and contact page.
 13. Not a limited company yet, so no company name or number is shown. Add it to the footer and privacy page once registered.
 14. `[CAL.COM OR CALENDLY BOOKING EMBED HERE]` (contact.html, inside `#book`).
