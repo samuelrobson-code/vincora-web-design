@@ -565,9 +565,9 @@
   }
 
   /* Sparks: every few seconds a small light runs a few links through the network, and each node it
-     reaches glows briefly. At most two at a time, only while the sky is on screen and the tab is open.
+     reaches glows briefly. Up to five at a time, only while the sky is on screen and the tab is open.
      The still sky is cached, so a spark frame is one image copy plus a few small strokes. */
-  var SPARK = { speed: 105, tail: 34, glow: 1100, gapMin: 1800, gapMax: 4600, max: 2 };
+  var SPARK = { speed: 150, tail: 58, glow: 1300, gapMin: 450, gapMax: 1500, max: 5, head: 2, halo: 11 };
   function rgba(c, a) { return "rgba(" + c + "," + Math.max(0, a).toFixed(3) + ")"; }
 
   function initConstellation(canvas) {
@@ -602,7 +602,7 @@
       clearTimeout(timer);
       timer = setTimeout(spawn, delay != null ? delay : SPARK.gapMin + Math.random() * (SPARK.gapMax - SPARK.gapMin));
     }
-    function kick() { if (!timer && canSpark()) schedule(700 + Math.random() * 1400); }
+    function kick() { if (!timer && canSpark()) schedule(300 + Math.random() * 600); }
     function spawn() {
       timer = null;
       if (!canSpark()) return; /* kick() starts it again when the sky is back on screen */
@@ -618,7 +618,7 @@
       for (var tries = 0; tries < 16; tries++) {
         var s = Math.floor(Math.random() * nodes.length);
         if (!adj[s].length || Math.random() > nodes[s].d) continue;
-        var path = [s], hops = 2 + Math.floor(Math.random() * 4);
+        var path = [s], hops = 3 + Math.floor(Math.random() * 5);
         while (path.length <= hops) {
           var next = adj[path[path.length - 1]].filter(function (nb) { return path.indexOf(nb) < 0; });
           if (!next.length) break;
@@ -638,33 +638,33 @@
       if (k >= 1) return false;
       var o = sky.nodes[g.i];
       var a = (k < 0.12 ? k / 0.12 : 1 - smooth(0.12, 1, k)) * g.s * (0.45 + 0.55 * o.d);
-      var rad = o.r * 3.2 + 5;
+      var rad = o.r * 4 + 8;
       var rg = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, rad);
-      rg.addColorStop(0, rgba(COL.lav, 0.38 * a));
+      rg.addColorStop(0, rgba(COL.lav, 0.5 * a));
       rg.addColorStop(1, rgba(COL.lav, 0));
       ctx.fillStyle = rg;
       ctx.beginPath(); ctx.arc(o.x, o.y, rad, 0, 6.2832); ctx.fill();
-      ctx.fillStyle = rgba(COL.spark, 0.75 * a);
-      ctx.beginPath(); ctx.arc(o.x, o.y, o.r * (1 + 0.2 * a), 0, 6.2832); ctx.fill();
+      ctx.fillStyle = rgba(COL.spark, 0.85 * a);
+      ctx.beginPath(); ctx.arc(o.x, o.y, o.r * (1 + 0.35 * a), 0, 6.2832); ctx.fill();
       return true;
     }
     function drawSpark(s, a, b, len) {
       var ux = (b.x - a.x) / len, uy = (b.y - a.y) / len;
       var hx = a.x + ux * s.dist, hy = a.y + uy * s.dist;
       var t0 = Math.max(0, s.dist - SPARK.tail), tx = a.x + ux * t0, ty = a.y + uy * t0;
-      var vis = Math.min(1, s.trav / 20) * (0.4 + 0.6 * Math.min(a.d, b.d));
+      var vis = Math.min(1, s.trav / 24) * (0.5 + 0.5 * Math.min(a.d, b.d));
       var lg = ctx.createLinearGradient(tx, ty, hx, hy);
       lg.addColorStop(0, rgba(COL.spark, 0));
-      lg.addColorStop(1, rgba(COL.spark, 0.7 * vis));
-      ctx.strokeStyle = lg; ctx.lineWidth = 1.4; ctx.lineCap = "round";
+      lg.addColorStop(1, rgba(COL.spark, 0.85 * vis));
+      ctx.strokeStyle = lg; ctx.lineWidth = 2; ctx.lineCap = "round";
       ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(hx, hy); ctx.stroke();
-      var rg = ctx.createRadialGradient(hx, hy, 0, hx, hy, 7);
-      rg.addColorStop(0, rgba(COL.spark, 0.5 * vis));
+      var rg = ctx.createRadialGradient(hx, hy, 0, hx, hy, SPARK.halo);
+      rg.addColorStop(0, rgba(COL.spark, 0.6 * vis));
       rg.addColorStop(1, rgba(COL.spark, 0));
       ctx.fillStyle = rg;
-      ctx.beginPath(); ctx.arc(hx, hy, 7, 0, 6.2832); ctx.fill();
-      ctx.fillStyle = rgba("255,255,255", 0.9 * vis);
-      ctx.beginPath(); ctx.arc(hx, hy, 1.3, 0, 6.2832); ctx.fill();
+      ctx.beginPath(); ctx.arc(hx, hy, SPARK.halo, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = rgba("255,255,255", 0.95 * vis);
+      ctx.beginPath(); ctx.arc(hx, hy, SPARK.head, 0, 6.2832); ctx.fill();
     }
     function tick(now) {
       if (!sky) { running = false; return; }
