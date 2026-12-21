@@ -1167,7 +1167,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 @media (max-width: 640px) { .form { grid-template-columns: 1fr; } }
 
 .booking-slot {
-  border: 1px dashed var(--line-strong);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: var(--s-6);
   min-height: 256px;

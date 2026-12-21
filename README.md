@@ -67,7 +67,9 @@ Search the HTML files for `class="ph"` to find them all.
 11. Done: FAQ answers for changes after launch (free for 7 days) and domain/hosting (we manage it and renewals).
 12. Done: email (samuel@ and joe@vincora.co.uk) and phone (07715 136815) are in the footer and contact page.
 13. Not a limited company yet, so no company name or number is shown. Add it to the footer and privacy page once registered.
-14. `[CAL.COM OR CALENDLY BOOKING EMBED HERE]` (contact.html, inside `#book`).
+14. Booking calendar on hold. "Book a free call" buttons go to contact.html#enquiry; the #book box on the
+    contact page explains how to book. When Cal.com or Calendly is ready, embed it in #book and point the
+    buttons back at contact.html#book.
 15. Privacy page: retention is 6 months. Update the Cookies section if you add analytics, chat or a booking embed (e.g. Cal.com or Calendly).
 16. Done: canonical, Open Graph and schema tags use https://vincora.co.uk.
 17. Forms use Netlify Forms (`data-netlify="true"`, one form name per page). Email alerts to
