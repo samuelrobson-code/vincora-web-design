@@ -296,6 +296,7 @@
           { value: "new", label: "Starting a new business" },
           { value: "nosite", label: "Running a business with no website" },
           { value: "redo", label: "Replacing an old website" },
+          { value: "grow", label: "Growing an established business" },
           { value: "other", label: "Something else" }
         ]
       },
@@ -324,6 +325,7 @@
       "new": "Starting out? You'll want to look credible from day one.",
       "nosite": "No website yet? Let's get you a professional one without a long, expensive project.",
       "redo": "Replacing a tired site? We rebuild it properly.",
+      "grow": "Growing an established business? You need a site that keeps up with you, and room to add more as you go.",
       "other": "Whatever you're working on, here's the best place to start."
     },
     results: {

@@ -427,6 +427,8 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .hero h1 { font-size: var(--step-5); letter-spacing: -0.04em; line-height: 1.04; max-width: 15ch; }
 .hero h1 .accent { color: var(--purple); }
 .hero .lead { margin-top: var(--s-6); max-width: 36rem; }
+.hero-note { margin-top: var(--s-4); max-width: 36rem; color: var(--mist); font-size: var(--text-sm); line-height: 1.5; }
+.hero-note + .lead { margin-top: var(--s-5); }
 .hero .btn-row { margin-top: var(--s-6); }
 .hero-points {
   margin-top: var(--s-6);
