@@ -41,7 +41,7 @@
   }
 
   /* Draw the process line when it enters the viewport */
-  var lines = document.querySelectorAll(".process, [data-journey], .fears, [data-compare], .case");
+  var lines = document.querySelectorAll(".process, [data-journey], [data-compare], .case");
   if (lines.length) {
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(
@@ -219,6 +219,63 @@
       var need = likedForm.querySelector('[name="need"]');
       if (need && !need.value) need.value = "I liked the " + liked + " site and would like something similar for my business.";
     }
+  }
+
+  /* "Sound familiar?": a chat with Joe & Sam. Each problem arrives as a message and gets an answer.
+     Visitors pick theirs from the chips; left alone, it carries on by itself while on screen. */
+  var chat = document.querySelector("[data-chat]");
+  if (chat && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var chatLog = chat.querySelector(".chat__log");
+    var replies = chat.querySelector(".chat__replies");
+    var chips = [].slice.call(chat.querySelectorAll("[data-ask]"));
+    var typing = document.createElement("li");
+    typing.className = "msg msg--us msg--typing is-in";
+    typing.setAttribute("aria-hidden", "true");
+    typing.innerHTML = "<i></i><i></i><i></i>";
+    var asked = {}, busy = false, driving = true, onScreen = false, nextTimer = null;
+    var toBottom = function () { chatLog.scrollTo({ top: chatLog.scrollHeight, behavior: "smooth" }); };
+    var showMsg = function (sel) {
+      var m = chatLog.querySelector(sel);
+      chatLog.appendChild(m); /* keep the log in the order it was asked */
+      m.classList.add("is-in");
+      toBottom();
+    };
+    var remaining = function () { return chips.filter(function (c) { return !asked[c.getAttribute("data-ask")]; }); };
+    var queueNext = function () {
+      clearTimeout(nextTimer);
+      if (driving && onScreen && !busy && remaining().length) nextTimer = setTimeout(function () { ask(remaining()[0].getAttribute("data-ask")); }, 2600);
+    };
+    var ask = function (n) {
+      if (busy || asked[n]) return;
+      busy = true; asked[n] = true;
+      chips.forEach(function (c) { c.disabled = true; });
+      var chip = chat.querySelector('[data-ask="' + n + '"]');
+      chip.classList.add("is-sent");
+      showMsg('.msg--you[data-turn="' + n + '"]');
+      setTimeout(function () { chatLog.appendChild(typing); toBottom(); }, 450);
+      setTimeout(function () {
+        if (typing.parentNode) typing.parentNode.removeChild(typing);
+        showMsg('.msg--us[data-turn="' + n + '"]');
+        chip.hidden = true;
+        busy = false;
+        chips.forEach(function (c) { c.disabled = false; });
+        if (!remaining().length) {
+          replies.hidden = true;
+          setTimeout(function () { showMsg('.msg--end'); }, 900);
+        } else queueNext();
+      }, 1700);
+    };
+    chat.classList.add("is-live");
+    replies.hidden = false;
+    chips.forEach(function (c) {
+      c.addEventListener("click", function () { driving = false; clearTimeout(nextTimer); ask(c.getAttribute("data-ask")); });
+    });
+    new IntersectionObserver(function (entries) {
+      onScreen = entries[0].isIntersecting;
+      if (!onScreen) { clearTimeout(nextTimer); return; }
+      if (!Object.keys(asked).length) { clearTimeout(nextTimer); nextTimer = setTimeout(function () { ask("1"); }, 500); }
+      else queueNext();
+    }, { threshold: 0.6 }).observe(chat);
   }
 
   /* FAQ: keep one answer open at a time (native <details> stays keyboard accessible) */
