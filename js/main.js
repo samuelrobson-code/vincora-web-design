@@ -41,7 +41,7 @@
   }
 
   /* Draw the process line when it enters the viewport */
-  var lines = document.querySelectorAll(".process, [data-journey], .fears, [data-compare]");
+  var lines = document.querySelectorAll(".process, [data-journey], .fears, [data-compare], .case");
   if (lines.length) {
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(
@@ -154,6 +154,71 @@
     });
   } else if (build) {
     build.querySelectorAll(".build__step").forEach(function (s) { s.classList.add("is-drawn"); });
+  }
+
+  /* Our work: a guided tour of each site. While a project is on screen its homepage glides
+     to each numbered feature in turn; hovering pauses it, and picking a feature takes over. */
+  var reduceTour = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-showcase]").forEach(function (sc) {
+    var art = sc.closest(".case");
+    var screen = sc.querySelector(".showcase__screen"), page = sc.querySelector(".showcase__page");
+    var dots = [].slice.call(sc.querySelectorAll(".showcase__dot"));
+    var btns = [].slice.call(art.querySelectorAll("[data-goto]"));
+    var idx = 0, timer = null, auto = !reduceTour, seen = false, held = false;
+    var go = function (i) {
+      idx = i;
+      var dot = null;
+      dots.forEach(function (d) {
+        var on = d.getAttribute("data-spot") === String(i);
+        d.classList.toggle("is-active", on);
+        if (on) dot = d;
+      });
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-goto") === String(i))); });
+      var onPhone = !!(dot && dot.closest(".showcase__phone"));
+      sc.classList.toggle("is-phone", onPhone);
+      if (onPhone) return; /* the phone feature: leave the big screen where it is */
+      var y = 0;
+      if (dot) {
+        var ph = page.offsetHeight, sh = screen.clientHeight;
+        y = Math.max(0, Math.min(ph - sh, parseFloat(dot.getAttribute("data-y")) * ph - sh * 0.38));
+      }
+      page.style.transform = "translateY(" + -Math.round(y) + "px)";
+    };
+    var stop = function () { clearTimeout(timer); timer = null; };
+    var tick = function () {
+      var next = idx >= btns.length ? 0 : idx + 1;
+      go(next);
+      timer = setTimeout(tick, next === 0 ? 2200 : 3400);
+    };
+    var start = function () { if (auto && seen && !held && !timer) timer = setTimeout(tick, 900); };
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        auto = false; stop();
+        var i = parseInt(b.getAttribute("data-goto"), 10);
+        go(idx === i ? 0 : i); /* pick it again to go back to the top */
+      });
+    });
+    sc.addEventListener("mouseenter", function () { held = true; stop(); });
+    sc.addEventListener("mouseleave", function () { held = false; start(); });
+    window.addEventListener("resize", function () { if (idx) go(idx); }, { passive: true });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        seen = entries[0].isIntersecting;
+        if (seen) start(); else stop();
+      }, { threshold: 0.55 }).observe(sc);
+    }
+  });
+
+  /* Contact: arriving from "I want a site like this" on Our work. Only known projects are used. */
+  var likedForm = document.getElementById("contact-form");
+  if (likedForm && window.URLSearchParams) {
+    var LIKED = { "westerman": "Westerman & Co", "foresters": "Adwick Park Foresters FC", "doncaster-doors": "Doncaster Doors & Joinery" };
+    var liked = LIKED[new URLSearchParams(window.location.search).get("like")];
+    if (liked) {
+      likedForm.querySelector('[name="liked_site"]').value = liked;
+      var need = likedForm.querySelector('[name="need"]');
+      if (need && !need.value) need.value = "I liked the " + liked + " site and would like something similar for my business.";
+    }
   }
 
   /* FAQ: keep one answer open at a time (native <details> stays keyboard accessible) */
