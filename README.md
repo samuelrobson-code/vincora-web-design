@@ -10,9 +10,9 @@ Upload the whole folder to any static host (Netlify, Cloudflare Pages, Vercel, o
     services.html     What's included
     process.html      The 4 steps in detail
     pricing.html      How pricing works, package slots, quote form, links to the 3 stage pages
-    pricing-starting-out.html     "Starting out": packages and offers for up to £10k a month turnover
-    pricing-growing.html          "Growing": packages and offers for £10k to £50k a month
-    pricing-established.html      "Established": packages and offers for £100k to £500k a month
+    pricing-starting-out.html     "Starting out": Starter, up to 5 pages, from £350
+    pricing-growing.html          "Growing": Standard, 6 or more pages, from £550
+    pricing-established.html      "Established": Complete, 15 or more pages, from £1,000
     about.html        Joe and Sam, why we work this way
     contact.html      Booking slot, enquiry form, email and phone
     privacy.html      Privacy notice (starting point, needs review)
@@ -41,7 +41,7 @@ Three quick questions that point a visitor to the best page. If they say they wa
 it sends them to the pricing page for their stage of business (over £50k a month goes to the Established page). It sits in the homepage hero, and the
 "Help me choose" button in the header (in the menu on phones) opens the same quiz as a popup on every page.
 Nothing opens by itself. To change the questions, answers, wording or which page each answer goes to,
-edit the `QUIZ` object in `js/main.js`. The last answer picks the page; the first changes the opening line, and the turnover answer picks which pricing page.
+edit the `QUIZ` object in `js/main.js`. The last answer picks the page; the first changes the opening line, and the page-count answer picks which pricing page.
 
 ## Before launch: replace every placeholder
 
