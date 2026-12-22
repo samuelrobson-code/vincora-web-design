@@ -485,21 +485,28 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 /* ---------- Problem ---------- */
 .fears {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--s-4);
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s-5);
   list-style: none;
   padding: 0;
 }
 .fear {
+  display: grid;
+  grid-template-rows: auto 1fr;
   background: var(--white);
   border: 1px solid var(--line-light);
   border-radius: var(--radius);
-  padding: var(--s-6);
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 1px 3px rgba(14, 15, 18, 0.04);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(14, 15, 18, 0.04), 0 24px 48px -36px rgba(14, 15, 18, 0.18);
+}
+.fear__before { padding: var(--s-5) var(--s-6); background: #f7f7f9; border-bottom: 1px dashed var(--line-light-strong); }
+.fear__tag {
+  display: flex; align-items: center; gap: var(--s-2);
+  font-family: var(--font-display); font-size: var(--text-meta); font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft);
 }
 .fear__quote {
+  margin-top: var(--s-2);
   font-family: var(--font-display);
   font-size: var(--step-1);
   font-weight: 500;
@@ -507,15 +514,12 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
   letter-spacing: -0.01em;
   color: var(--ink);
 }
-.fear__fix {
-  margin-top: auto;
-  padding-top: var(--s-5);
-  color: var(--ink-soft);
-  font-size: var(--text-sm);
-  line-height: 1.6;
-}
-.fear__quote + .fear__fix { margin-top: var(--s-5); border-top: 1px solid var(--line-light); }
-.fear__fix b { color: #6d4ae8; font-weight: 600; } /* 5.5:1 on white */
+.fear__fix { padding: var(--s-6); }
+.fear__tag--fix { color: #6d4ae8; } /* 5.5:1 on white */
+.fear__check { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--purple-deep); color: var(--white); }
+.fear__check svg { width: 12px; height: 12px; }
+.fear__title { margin-top: var(--s-3); font-size: var(--step-2); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+.fear__fix p:not(.fear__tag) { margin-top: var(--s-3); color: var(--ink-soft); line-height: 1.6; max-width: 34rem; }
 .fear__icon {
   width: 40px; height: 40px;
   display: grid; place-items: center;
@@ -525,7 +529,10 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
   color: var(--purple-deep);
 }
 .fear__icon svg { width: 20px; height: 20px; }
-@media (max-width: 860px) { .fears { grid-template-columns: 1fr; } }
+@media (max-width: 860px) {
+  .fears { grid-template-columns: 1fr; }
+  .fear__before, .fear__fix { padding-inline: var(--s-5); }
+}
 
 /* ---------- Process (the connected line) ---------- */
 .process {
@@ -1652,11 +1659,13 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .js .fears:not(.is-drawn) .fear__strike { background-size: 0% 2px; }
-  .js .fears:not(.is-drawn) .fear__fix { opacity: 0; transform: translateY(12px); }
-  .js .fears:not(.is-drawn) .fear__icon { transform: scale(0.6); opacity: 0; }
-  .fears .fear__strike { transition: background-size 0.8s cubic-bezier(0.65, 0, 0.35, 1) calc(0.25s + var(--i, 0) * 0.35s), color 0.6s ease calc(0.6s + var(--i, 0) * 0.35s); }
-  .fears .fear__fix { transition: opacity 0.6s ease calc(1s + var(--i, 0) * 0.35s), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(1s + var(--i, 0) * 0.35s); }
-  .fears .fear__icon { transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--i, 0) * 0.35s), opacity 0.3s ease calc(var(--i, 0) * 0.35s); }
+  .js .fears:not(.is-drawn) .fear__fix > * { opacity: 0; transform: translateY(12px); }
+  .js .fears:not(.is-drawn) .fear__check { transform: scale(0.3); }
+  .fears.is-drawn .fear__strike { transition: background-size 0.7s cubic-bezier(0.65, 0, 0.35, 1) calc(0.2s + var(--i, 0) * 0.3s), color 0.5s ease calc(0.5s + var(--i, 0) * 0.3s); }
+  .fears.is-drawn .fear__fix > * { transition: opacity 0.5s ease calc(0.85s + var(--i, 0) * 0.3s), transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.85s + var(--i, 0) * 0.3s); }
+  .fears.is-drawn .fear__fix > .fear__title { transition-delay: calc(0.95s + var(--i, 0) * 0.3s); }
+  .fears.is-drawn .fear__fix > p:last-child { transition-delay: calc(1.05s + var(--i, 0) * 0.3s); }
+  .fears.is-drawn .fear__check { transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.9s + var(--i, 0) * 0.3s); }
 }
 .fears.is-drawn .fear__strike, .no-js .fear__strike { color: var(--ink-soft); }
 
@@ -1775,11 +1784,12 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 
 /* Icons draw their outlines in (Services steps) */
 @media (prefers-reduced-motion: no-preference) {
-  .js .build__step svg [pathLength] { stroke-dasharray: 1 1.2; transition: stroke-dashoffset 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.1s; }
+  .js .build__step svg [pathLength] { stroke-dasharray: 1 1.2; }
+  .js .build__step.is-drawn svg [pathLength] { transition: stroke-dashoffset 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.1s; }
   .js .build__step:not(.is-drawn) svg [pathLength] { stroke-dashoffset: 1.05; }
-  .js .build__step svg { transition: opacity 0.2s ease; }
+  .js .build__step.is-drawn svg { transition: opacity 0.2s ease; }
   .js .build__step:not(.is-drawn) svg { opacity: 0; }
-  .js .build__step svg [fill="currentColor"] { transition: opacity 0.3s ease 0.8s; }
+  .js .build__step.is-drawn svg [fill="currentColor"] { transition: opacity 0.3s ease 0.8s; }
   .js .build__step:not(.is-drawn) svg [fill="currentColor"] { opacity: 0; }
 }
 
@@ -1812,9 +1822,10 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
   .compare__tag { display: block; padding: 0; background: none; color: #6d4ae8; line-height: 1.2; margin-bottom: var(--s-2); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .compare tbody tr { transition: opacity 0.5s ease calc(var(--r) * 0.09s), transform 0.6s var(--ease-out) calc(var(--r) * 0.09s); }
+  .compare.is-drawn tbody tr { transition: opacity 0.5s ease calc(var(--r) * 0.09s), transform 0.6s var(--ease-out) calc(var(--r) * 0.09s); }
   .js .compare:not(.is-drawn) tbody tr { opacity: 0; transform: translateY(10px); }
-  .compare__tick path { stroke-dasharray: 1 1.2; transition: stroke-dashoffset 0.5s cubic-bezier(0.65, 0, 0.35, 1) calc(0.25s + var(--r) * 0.09s + var(--c, 0) * 0.08s); }
+  .compare__tick path { stroke-dasharray: 1 1.2; }
+  .compare.is-drawn .compare__tick path { transition: stroke-dashoffset 0.5s cubic-bezier(0.65, 0, 0.35, 1) calc(0.25s + var(--r) * 0.09s + var(--c, 0) * 0.08s); }
   .js .compare:not(.is-drawn) .compare__tick path { stroke-dashoffset: 1.05; }
   .compare td:nth-child(3) { --c: 1; }
   .compare td:nth-child(4) { --c: 2; }
@@ -1899,9 +1910,9 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .swatch { display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--text-sm); }
 .swatch i { width: 20px; height: 20px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(14, 15, 18, 0.16); }
 @media (prefers-reduced-motion: no-preference) {
-  .swatch i { transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
-  .swatch:nth-child(2) i { transition-delay: 0.12s; }
-  .swatch:nth-child(3) i { transition-delay: 0.24s; }
+  .case.is-drawn .swatch i { transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
+  .case.is-drawn .swatch:nth-child(2) i { transition-delay: 0.12s; }
+  .case.is-drawn .swatch:nth-child(3) i { transition-delay: 0.24s; }
   .js .case:not(.is-drawn) .swatch i { transform: scale(0); }
 }
 
