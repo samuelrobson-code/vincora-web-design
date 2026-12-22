@@ -951,6 +951,49 @@
   }
   document.querySelectorAll("canvas[data-constellation]").forEach(initConstellation);
 
+  /* Hero showcase: the 3D phone cycles through client sites until someone taps a name.
+     With reduced motion it stays on the first site until a name is tapped. */
+  document.querySelectorAll("[data-hero-showcase]").forEach(function (root) {
+    var shots = root.querySelectorAll("[data-showcase-shot]");
+    var tabs = root.querySelectorAll("[data-showcase-tab]");
+    var link = root.querySelector("[data-showcase-link]");
+    var tabRow = root.querySelector(".showcase3d__tabs");
+    if (!shots.length || shots.length !== tabs.length || !link || !tabRow) return;
+    var current = 0;
+    var timer = null;
+    var touched = false;
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function show(i) {
+      current = i;
+      shots.forEach(function (img, j) { img.classList.toggle("is-active", j === i); });
+      tabs.forEach(function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+      root.style.setProperty("--glow", tabs[i].getAttribute("data-glow"));
+      link.href = tabs[i].getAttribute("data-href");
+      link.setAttribute("aria-label", "See " + tabs[i].getAttribute("data-name") + " in our work");
+    }
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+    function start() {
+      stop();
+      if (touched || still.matches) return;
+      timer = setInterval(function () {
+        if (!document.hidden) show((current + 1) % tabs.length);
+      }, 4500);
+    }
+    function hold() { touched = true; stop(); }
+
+    tabs.forEach(function (b, i) {
+      b.addEventListener("click", function () { hold(); show(i); });
+    });
+    root.addEventListener("pointerenter", hold);
+    root.addEventListener("focusin", hold);
+    if (still.addEventListener) still.addEventListener("change", start);
+    tabRow.hidden = false;
+    start();
+  });
+
   /* Footer year */
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();

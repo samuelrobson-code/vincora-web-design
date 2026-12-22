@@ -424,30 +424,101 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
   gap: clamp(2.5rem, 1rem + 5vw, 6rem);
   align-items: center;
 }
-.hero h1 { font-size: var(--step-5); letter-spacing: -0.04em; line-height: 1.04; max-width: 15ch; }
+.hero h1 { font-size: var(--step-5); letter-spacing: -0.04em; line-height: 1.04; max-width: 12ch; }
 .hero h1 .accent { color: var(--purple); }
-.hero .lead { margin-top: var(--s-6); max-width: 36rem; }
-.hero-note { margin-top: var(--s-4); max-width: 36rem; color: var(--mist); font-size: var(--text-sm); line-height: 1.5; }
-.hero-note + .lead { margin-top: var(--s-5); }
+.hero-sub { margin-top: var(--s-5); max-width: 30rem; font-size: var(--step-1); line-height: 1.5; color: var(--mist); }
 .hero .btn-row { margin-top: var(--s-6); }
-.hero-points {
-  margin-top: var(--s-6);
-  padding-top: var(--s-5);
-  border-top: 1px solid var(--line);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2) var(--s-5);
-  font-size: var(--text-sm);
-  color: var(--mist);
-  list-style: none;
-  padding-left: 0;
-  max-width: 36rem;
-}
-.hero-points li { display: inline-flex; align-items: center; gap: var(--s-2); }
-.hero-points svg { width: 16px; height: 16px; color: var(--purple); flex: none; }
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .hero h1 { max-width: 16ch; }
+}
+
+/* Hero showcase: a 3D phone showing recent client sites. Tap a name to switch. */
+.showcase3d {
+  --glow: 216, 180, 106;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--s-5);
+}
+.showcase3d::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: min(560px, 150%);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--glow), 0.22), rgba(var(--glow), 0) 62%);
+  pointer-events: none;
+}
+.showcase3d__stage { position: relative; perspective: 1000px; }
+.showcase3d__phone {
+  display: block;
+  width: clamp(190px, 10rem + 6vw, 270px);
+  aspect-ratio: 190 / 384;
+  padding: 8px;
+  border-radius: 2rem;
+  background: var(--graphite-950);
+  border: 1px solid #3a3d46;
+  box-shadow: 30px 40px 70px rgba(0, 0, 0, 0.6);
+  transform: rotateY(-16deg) rotateX(6deg);
+}
+.showcase3d__phone:focus-visible { outline-offset: 6px; }
+.showcase3d__screen {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: 1.55rem;
+  overflow: hidden;
+  background: var(--graphite-900);
+}
+.showcase3d__screen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.showcase3d__screen img.is-active { opacity: 1; }
+.showcase3d__tabs { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); }
+.showcase3d__tabs[hidden] { display: none; }
+.showcase3d__tabs button {
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: #c9ccd3;
+  font: 600 var(--text-sm) / 1 var(--font-body);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.showcase3d__tabs button:hover { border-color: var(--mist); color: var(--paper); }
+.showcase3d__tabs button[aria-pressed="true"] { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .showcase3d__phone { animation: showcase-sway 8s ease-in-out infinite; }
+}
+@keyframes showcase-sway {
+  0%, 100% { transform: rotateY(-22deg) rotateX(8deg); }
+  50% { transform: rotateY(-6deg) rotateX(4deg) translateY(-8px); }
+}
+/* On phones the showcase sits above the headline, like a magazine cover */
+@media (max-width: 960px) {
+  .showcase3d { order: -1; }
+  .hero-grid { gap: var(--s-6); }
+}
+@media (max-width: 600px) {
+  .hero { padding-top: var(--s-5); }
+  .showcase3d { gap: var(--s-4); }
+  .showcase3d__phone { width: 152px; padding: 6px; border-radius: 1.6rem; }
+  .showcase3d__screen { border-radius: 1.25rem; }
+  .showcase3d__tabs { gap: 6px; }
+  .showcase3d__tabs button { padding: 0 0.7rem; font-size: 0.8125rem; white-space: nowrap; }
+  .hero-sub { font-size: var(--text-body); }
 }
 
 /* ---------- Trust strip ---------- */

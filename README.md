@@ -38,8 +38,16 @@ The idea behind it is written up in `constellation-philosophy.md` in the project
 ## Business quiz ("Not sure where to start?")
 
 Three quick questions that point a visitor to the best page. If they say they want to know the cost,
-it sends them to the pricing page for their stage of business (over £50k a month goes to the Established page). It sits in the homepage hero, and the
-"Help me choose" button in the header (in the menu on phones) opens the same quiz as a popup on every page.
+it sends them to the pricing page for their stage of business (over £50k a month goes to the Established page). The
+"Help me choose" button in the header (in the menu on phones) opens it as a popup on every page. (It used to sit in the homepage hero too;
+to put it back, add an element with `data-quiz` there.)
+
+## Homepage hero showcase
+
+The homepage hero shows a 3D phone with a recent client site on it, using the `-phone.webp` screenshots in assets/img/work/.
+It moves to the next client every 4.5 seconds until someone taps a name, and it stays on the first one with reduced motion turned on.
+Tapping the phone opens that client's case study. To add or change a client, add an `<img data-showcase-shot>` and a matching
+`<button data-showcase-tab>` (same order) in index.html: `data-glow` is the glow colour as R, G, B.
 Nothing opens by itself. To change the questions, answers, wording or which page each answer goes to,
 edit the `QUIZ` object in `js/main.js`. The last answer picks the page; the first changes the opening line, and the page-count answer picks which pricing page.
 
