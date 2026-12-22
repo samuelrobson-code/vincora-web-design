@@ -41,7 +41,7 @@
   }
 
   /* Draw the process line when it enters the viewport */
-  var lines = document.querySelectorAll(".process, [data-journey], .fears");
+  var lines = document.querySelectorAll(".process, [data-journey], .fears, [data-compare]");
   if (lines.length) {
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(
@@ -85,6 +85,75 @@
       });
     }, { threshold: 0.6 });
     counts.forEach(function (el) { cio.observe(el); });
+  }
+
+  /* Services: a site that builds itself. On wide screens the step crossing the middle of the
+     screen sets how far the mock has got; on narrow ones the mock plays through once when seen.
+     The page ships the finished mock, so no script or reduced motion just shows it complete. */
+  var build = document.querySelector("[data-build]");
+  if (build && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var mock = build.querySelector("[data-build-mock]");
+    var bSteps = [].slice.call(build.querySelectorAll(".build__step"));
+    var capN = build.querySelector(".build__caption-n"), capT = build.querySelector(".build__caption-t");
+    var wideMq = window.matchMedia("(min-width: 961px)"), wideMode = wideMq.matches;
+    var stage = -1, timer = null, observers = [];
+    var setStage = function (n) {
+      if (n === stage) return;
+      stage = n;
+      for (var i = 1; i <= bSteps.length; i++) mock.classList.toggle("is-s" + i, i <= n);
+      bSteps.forEach(function (s, i) {
+        s.classList.toggle("is-active", i === n - 1);
+        if (wideMode && i < n) s.classList.add("is-drawn");
+      });
+      if (capN && n > 0) {
+        capN.textContent = (n < 10 ? "0" : "") + n;
+        capT.textContent = bSteps[n - 1].querySelector("h3").textContent;
+      }
+    };
+    build.classList.add("is-live");
+    setStage(0);
+    if (wideMode) {
+      var sio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var n = parseInt(e.target.getAttribute("data-step"), 10);
+          if (e.isIntersecting) setStage(Math.max(n, 1));
+          else if (e.rootBounds && e.boundingClientRect.top > e.rootBounds.bottom && stage === n) setStage(n - 1); /* scrolled back up past it */
+        });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+      bSteps.forEach(function (s) { sio.observe(s); });
+      observers.push(sio);
+    } else {
+      var pio = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        pio.disconnect();
+        var n = 0;
+        timer = setInterval(function () {
+          setStage(++n);
+          if (n >= bSteps.length) clearInterval(timer);
+        }, 1300);
+      }, { threshold: 0.5 });
+      pio.observe(mock);
+      observers.push(pio);
+      /* the steps below draw their icons as each scrolls into view */
+      var dio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("is-drawn"); dio.unobserve(e.target); }
+        });
+      }, { threshold: 0.6 });
+      bSteps.forEach(function (s) { dio.observe(s); });
+      observers.push(dio);
+    }
+    /* Crossing the breakpoint mid-visit: settle on the finished site rather than juggle modes */
+    wideMq.addEventListener("change", function () {
+      observers.forEach(function (o) { o.disconnect(); });
+      clearInterval(timer);
+      build.classList.remove("is-live");
+      wideMode = false;
+      setStage(bSteps.length);
+      bSteps.forEach(function (s) { s.classList.add("is-drawn"); s.classList.remove("is-active"); });
+    });
+  } else if (build) {
+    build.querySelectorAll(".build__step").forEach(function (s) { s.classList.add("is-drawn"); });
   }
 
   /* FAQ: keep one answer open at a time (native <details> stays keyboard accessible) */
