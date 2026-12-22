@@ -330,7 +330,7 @@
       "speed": { href: "process.html", title: "How the 48 hours works", text: "Every step from the free call to launch day, and what we need from you to start the clock.", cta: "See our process" },
       "price": { href: "pricing.html", title: "How pricing works", text: "Websites from \u00a3350, priced by size, with a fixed quote agreed in writing before we start.", cta: "See pricing" },
       "work": { href: "work.html", title: "Our work", text: "Websites we've built, with the story behind each one.", cta: "See our work" },
-      "included": { href: "services.html", title: "What's included", text: "Design, build, mobile, SEO basics, hosting and support, all in one clear quote.", cta: "See what's included" }
+      "included": { href: "services.html", title: "What's included", text: "Design, build, mobile, hosting and support, with SEO on Standard and Complete.", cta: "See what's included" }
     },
     /* When the visitor wants to know the cost, send them to the pricing page for their stage */
     sizePricing: {
