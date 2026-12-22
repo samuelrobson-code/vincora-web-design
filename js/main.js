@@ -647,6 +647,9 @@
   /* Where the constellation may gather, so it stays out from behind the words */
   var DENSITY = {
     hero: function (x, y, w, h) {
+      /* Phones: the canvas covers only the lower hero, so gather down the empty right-hand side
+         beside the headline and buttons, keeping clear of the very bottom */
+      if (w < 601) return 0.8 * smooth(0.68, 1, x / w) * smooth(0.92, 0.2, y / h);
       if (w < 961) return 0.85 * smooth(0.6, 1, x / w) * smooth(0.3, 0.04, y / h);
       return Math.max(smooth(0.5, 0.7, x / w), 0.7 * smooth(0.88, 1, y / h) * smooth(0.5, 0.62, x / w));
     },
