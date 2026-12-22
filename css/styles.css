@@ -1933,3 +1933,8 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
   .chat__log { padding: var(--s-4); }
   .chat__replies { padding-inline: var(--s-4); }
 }
+
+/* WhatsApp: an outline chat icon inside buttons, in the button's own colour */
+.btn .wa-icon { width: 18px; height: 18px; flex: none; }
+.booking-slot .btn-row { justify-content: center; }
+.booking-slot .btn .wa-icon { width: 18px; height: 18px; margin: 0; color: currentColor; }
