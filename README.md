@@ -10,7 +10,7 @@ Upload the whole folder to any static host (Netlify, Cloudflare Pages, Vercel, o
     services.html     What's included
     process.html      The 4 steps in detail
     pricing.html      How pricing works, package slots, quote form, links to the 3 stage pages
-    pricing-starting-out.html     "Starting out": Starter, up to 5 pages, from £350
+    pricing-starting-out.html     "Starting out": Starter, up to 5 pages, £200 launch price until 31 March 2027 (then from £350)
     pricing-growing.html          "Growing": Standard, 6 or more pages, from £550
     pricing-established.html      "Established": Complete, 15 or more pages, from £1,000
     about.html        Joe and Sam, why we work this way
@@ -59,7 +59,7 @@ Search the HTML files for `class="ph"` to find them all.
 6. Results: none are shown yet. Add a real result (e.g. more enquiries) to a case study once a client has one.
 7. Testimonials section removed from the homepage until there are real reviews (restore it from git history).
 8. Done: one package per stage, all one-off website builds priced by size (no monthly plans yet).
-   Starter (Starting out, from £350, up to 5 pages), Standard (Growing, from £550, 6+ pages, online booking),
+   Starter (Starting out, £200 launch price until 31 March 2027, then from £350, up to 5 pages), Standard (Growing, from £550, 6+ pages, online booking),
    Complete (Established, from £1,000, 15+ pages, blog, gallery and reviews). Starting out keeps two offers:
    50/50 payment and 10% referral. Budget options on each form follow these prices.
 9. Done: photos of Joe and Sam (assets/img/team/, 640x800 WebP, cropped from one group photo).

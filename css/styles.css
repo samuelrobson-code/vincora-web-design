@@ -1938,3 +1938,9 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .btn .wa-icon { width: 18px; height: 18px; flex: none; }
 .booking-slot .btn-row { justify-content: center; }
 .booking-slot .btn .wa-icon { width: 18px; height: 18px; margin: 0; color: currentColor; }
+
+/* Starter launch offer: the old price struck through beside the new one */
+.package__was { margin-right: 0.2em; font-size: 0.55em; font-weight: 500; color: var(--ink-soft); vertical-align: 0.35em; text-decoration-thickness: 2px; text-decoration-color: var(--purple-deep); }
+.package--featured .package__was { color: var(--mist); }
+.compare__price s { color: var(--ink-soft); text-decoration-color: var(--purple-deep); }
+.compare__note { max-width: 56rem; margin: var(--s-3) auto 0; font-size: var(--text-sm); color: var(--ink-soft); text-align: center; }
