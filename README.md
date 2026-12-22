@@ -15,7 +15,7 @@ Upload the whole folder to any static host (Netlify, Cloudflare Pages, Vercel, o
     pricing-established.html      "Established": Complete, 15 or more pages, from £1,000
     about.html        Joe and Sam, why we work this way
     contact.html      Booking slot, enquiry form, email and phone
-    privacy.html      Privacy notice (starting point, needs review)
+    privacy.html      Privacy notice (worth a legal check at some point)
     404.html          Page not found
     favicon.ico
     css/styles.css    All styles (palette, type and spacing as CSS variables at the top)
