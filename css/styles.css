@@ -513,7 +513,11 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 }
 @media (max-width: 600px) {
   .hero { padding-top: var(--s-5); }
+  /* A smaller, softer glow that fades out before the top of the hero, so there's no hard edge;
+     the background constellation would crowd the phone on a small screen, so it's hidden here */
+  .hero .constellation { display: none; }
   .showcase3d { gap: var(--s-4); }
+  .showcase3d::before { top: 40%; width: 360px; background: radial-gradient(circle, rgba(var(--glow), 0.14), rgba(var(--glow), 0) 60%); }
   .showcase3d__phone { width: 152px; padding: 6px; border-radius: 1.6rem; }
   .showcase3d__screen { border-radius: 1.25rem; }
   .showcase3d__tabs { gap: 6px; }
