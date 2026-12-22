@@ -302,12 +302,12 @@
       },
       {
         key: "size",
-        text: "Roughly what does your business turn over a month?",
+        text: "How many pages do you think you'll need?",
         options: [
-          { value: "small", label: "Up to \u00a310k" },
-          { value: "medium", label: "\u00a310k to \u00a350k" },
-          { value: "large", label: "Over \u00a350k" },
-          { value: "unsure", label: "Not sure or rather not say" }
+          { value: "small", label: "Up to 5" },
+          { value: "medium", label: "6 to 14" },
+          { value: "large", label: "15 or more" },
+          { value: "unsure", label: "Not sure yet" }
         ]
       },
       {
@@ -334,11 +334,11 @@
       "work": { href: "work.html", title: "Our work", text: "Websites we've built, with the story behind each one.", cta: "See our work" },
       "included": { href: "services.html", title: "What's included", text: "Design, build, mobile, hosting and support, with SEO on Standard and Complete.", cta: "See what's included" }
     },
-    /* When the visitor wants to know the cost, send them to the pricing page for their stage */
+    /* When the visitor wants to know the cost, send them to the pricing page for the size of site they need */
     sizePricing: {
-      "small": { href: "pricing-starting-out.html", title: "Pricing for businesses starting out", text: "Starter websites of up to 5 pages from \u00a3350, with your quote agreed in writing before we start.", cta: "See pricing for starting out" },
-      "medium": { href: "pricing-growing.html", title: "Pricing for growing businesses", text: "Standard websites of 6 or more pages from \u00a3550, with your quote agreed in writing before we start.", cta: "See pricing for growing businesses" },
-      "large": { href: "pricing-established.html", title: "Pricing for established businesses", text: "Complete websites of 15 or more pages from \u00a31,000, with your quote agreed in writing before we start.", cta: "See pricing for established businesses" }
+      "small": { href: "pricing-starting-out.html", title: "Starter, for up to 5 pages", text: "Starter websites of up to 5 pages from \u00a3350, with your quote agreed in writing before we start.", cta: "See pricing for starting out" },
+      "medium": { href: "pricing-growing.html", title: "Standard, for 6 or more pages", text: "Standard websites of 6 or more pages from \u00a3550, with your quote agreed in writing before we start.", cta: "See pricing for growing businesses" },
+      "large": { href: "pricing-established.html", title: "Complete, for 15 or more pages", text: "Complete websites of 15 or more pages from \u00a31,000, with your quote agreed in writing before we start.", cta: "See pricing for established businesses" }
     }
   };
 
