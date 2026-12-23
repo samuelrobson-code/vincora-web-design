@@ -514,8 +514,8 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 @media (max-width: 600px) {
   .hero { padding-top: var(--s-5); }
   /* A smaller, softer glow that fades out before the top of the hero, so there's no hard edge.
-     The constellation keeps to the lower part, beside the headline, and dimmer, so it doesn't crowd the phone */
-  .hero .constellation { top: auto; bottom: 0; height: 48%; opacity: 0.6; }
+     The constellation gathers around the phone (see DENSITY.hero in main.js), slightly dimmed */
+  .hero .constellation { opacity: 0.85; }
   .showcase3d { gap: var(--s-4); }
   .showcase3d::before { top: 40%; width: 360px; background: radial-gradient(circle, rgba(var(--glow), 0.14), rgba(var(--glow), 0) 60%); }
   .showcase3d__phone { width: 152px; padding: 6px; border-radius: 1.6rem; }
