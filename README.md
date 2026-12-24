@@ -66,10 +66,11 @@ Search the HTML files for `class="ph"` to find them all.
    Doncaster Doors & Joinery. Screenshots are in assets/img/work/ (720 and 1440 wide WebP, 16:10).
 6. Results: none are shown yet. Add a real result (e.g. more enquiries) to a case study once a client has one.
 7. Testimonials section removed from the homepage until there are real reviews (restore it from git history).
-8. Done: one package per stage, all one-off website builds priced by size (no monthly plans yet).
+8. Done: one package per stage, all one-off website builds priced by size (updates and the care plan are on pricing.html).
    Starter (Starting out, £200 launch price until 31 March 2027, then from £350, up to 5 pages), Standard (Growing, from £550, 6+ pages, online booking),
-   Complete (Established, from £1,000, 15+ pages, blog, gallery and reviews). Starting out keeps two offers:
-   50/50 payment and 10% referral. Budget options on each form follow these prices.
+   Complete (Established, from £1,000, 15+ pages, blog). Every package includes a gallery, customer reviews and the first
+   year of domain and hosting (then £20 a year, or free with the £20 a month care plan). No deposit: one invoice, due in
+   14 days. Starting out also shows a £25 referral offer. Budget options on each form follow these prices.
 9. Done: photos of Joe and Sam (assets/img/team/, 640x800 WebP, cropped from one group photo).
 10. Done: About page founder story and one line each on Joe and Sam.
 11. Done: FAQ answers for changes after launch (free for 7 days) and domain/hosting (we manage it and renewals).
