@@ -451,16 +451,16 @@
       "other": "Whatever you're working on, here's the best place to start."
     },
     results: {
-      "speed": { href: "process.html", title: "How the 48 hours works", text: "Every step from the free call to launch day, and what we need from you to start the clock.", cta: "See our process" },
-      "price": { href: "pricing.html", title: "How pricing works", text: "Websites from \u00a3200 during our launch offer (until 31 March 2027), priced by size, with a fixed quote agreed in writing before we start.", cta: "See pricing" },
-      "work": { href: "work.html", title: "Our work", text: "Websites we've built, with the story behind each one.", cta: "See our work" },
-      "included": { href: "services.html", title: "What's included", text: "Design, build, mobile, hosting and support, with SEO on Standard and Complete.", cta: "See what's included" }
+      "speed": { href: "/process.html", title: "How the 48 hours works", text: "Every step from the free call to launch day, and what we need from you to start the clock.", cta: "See our process" },
+      "price": { href: "/pricing.html", title: "How pricing works", text: "Websites from \u00a3200 during our launch offer (until 31 March 2027), priced by size, with a fixed quote agreed in writing before we start.", cta: "See pricing" },
+      "work": { href: "/work.html", title: "Our work", text: "Websites we've built, with the story behind each one.", cta: "See our work" },
+      "included": { href: "/services.html", title: "What's included", text: "Design, build, mobile, hosting and support, with SEO on Standard and Complete.", cta: "See what's included" }
     },
     /* When the visitor wants to know the cost, send them to the pricing page for the size of site they need */
     sizePricing: {
-      "small": { href: "pricing-starting-out.html", title: "Starter, for up to 5 pages", text: "Starter websites of up to 5 pages for \u00a3200 until 31 March 2027 (then \u00a3350), with your quote agreed in writing before we start.", cta: "See pricing for starting out" },
-      "medium": { href: "pricing-growing.html", title: "Standard, for 6 or more pages", text: "Standard websites of 6 or more pages from \u00a3550, with your quote agreed in writing before we start.", cta: "See pricing for growing businesses" },
-      "large": { href: "pricing-established.html", title: "Complete, for 15 or more pages", text: "Complete websites of 15 or more pages from \u00a31,000, with your quote agreed in writing before we start.", cta: "See pricing for established businesses" }
+      "small": { href: "/pricing-starting-out.html", title: "Starter, for up to 5 pages", text: "Starter websites of up to 5 pages for \u00a3200 until 31 March 2027 (then \u00a3350), with your quote agreed in writing before we start.", cta: "See pricing for starting out" },
+      "medium": { href: "/pricing-growing.html", title: "Standard, for 6 or more pages", text: "Standard websites of 6 or more pages from \u00a3550, with your quote agreed in writing before we start.", cta: "See pricing for growing businesses" },
+      "large": { href: "/pricing-established.html", title: "Complete, for 15 or more pages", text: "Complete websites of 15 or more pages from \u00a31,000, with your quote agreed in writing before we start.", cta: "See pricing for established businesses" }
     }
   };
 
@@ -547,7 +547,7 @@
       go.appendChild(arrow);
       row.appendChild(go);
       var call = el("a", "btn btn--ghost", "Book a free call");
-      call.href = "contact.html#book";
+      call.href = "/contact.html#book";
       row.appendChild(call);
       wrap.appendChild(row);
 
